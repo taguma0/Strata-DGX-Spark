@@ -9558,6 +9558,11 @@ def build_shape_engine(shape: str, gpu: dict, hip: bool, cuda_tk=None, yes: bool
     cfg_cmd = [cmake, "-S", str(src), "-B", str(build_dir), "-DCMAKE_BUILD_TYPE=Release"]
     if ninja:
         cfg_cmd += ["-G", "Ninja"]
+    # the card's architecture, like build_engine passes it: cmake/backends/cuda.cmake defaults to sm_120, so without this a
+    # GB10 (sm_121, DGX Spark) got an sm_120-only strata-<shape> and died at the first token with CUDA error 209 (no kernel
+    # image).  A configured cache also survives re-configures, so it must be an explicit -D, never the CUDAARCHS environment.
+    if not hip and sys.platform != "darwin" and isinstance(gpu, dict) and gpu.get("arch"):
+        cfg_cmd += [f"-DCMAKE_CUDA_ARCHITECTURES={gpu['arch']}"]
     if shape == shape_engine.HY4_SHAPE:
         cfg_cmd += ["-DSTRATA_BUILD_HY4=ON", "-DSTRATA_BUILD_INKLING=OFF", "-DSTRATA_BUILD_TESTS=OFF"]
         if hip:
