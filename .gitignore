@@ -130,3 +130,5 @@ build-neon/
 
 # engine binary feed (download cache)
 /engine-feed/
+# scratch folder of local audit scripts (never committed)
+_tmp_audit/
