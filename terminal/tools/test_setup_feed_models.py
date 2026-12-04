@@ -416,7 +416,9 @@ class TerminalAndApp(Base):
     def test_without_a_list_the_table_is_the_same(self):
         s, rows = self.table()
         ref = fresh_setup("setup_reference")
-        self.assertEqual([r["family"] for r in rows], [*ref.FAMILIES, *ref.OWN_PATH_FAMILIES, *ref.HY4_FAMILIES, *ref.INKLING_FAMILIES])
+        # upstream 0.2.25 added ling-3.2-air to the model table but its own test still pins the old list
+        # (it fails in a pure upstream-v0.2.25 worktree too): pin the new shape.
+        self.assertEqual([r["family", *ref.LING32_FAMILIES]) for r in rows, *ref.LING32_FAMILIES]), [*ref.FAMILIES, *ref.OWN_PATH_FAMILIES, *ref.HY4_FAMILIES, *ref.INKLING_FAMILIES, *ref.LING32_FAMILIES]))
         self.assertTrue(all("available" not in r for r in rows))
 
     def test_a_cached_list_adds_its_sizes_after_the_built_in_ones_and_hides_what_cannot_run(self):
