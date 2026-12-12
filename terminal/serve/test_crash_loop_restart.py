@@ -35,8 +35,10 @@ class DyingEngine:
 
 
 def service(engine):
+    # vram_need_mib / observed_vram_key: the fork's load-gate lane - ensure_loaded asks vram_need_mib before the VRAM wait and
+    # reads observed_vram_key unconditionally; (0, "") = no gate and "" = no footprint key, so both blocks stay skipped
     svc = types.SimpleNamespace(engine=engine, before_load=None, min_free_vram_mib=0, restore_after_load=None, vision=None, vram_reserve=None,
-                                loaded=lambda: False, _vision_down=lambda: False)
+                                vram_need_mib=lambda: (0, ""), observed_vram_key="", loaded=lambda: False, _vision_down=lambda: False)
     for name in ("FATAL_GPU_MAX", "FATAL_GPU_WINDOW_S", "CRASH_LOOP_MAX", "CRASH_LOOP_WINDOW_S", "LAYER0_WORDS"):
         setattr(svc, name, getattr(S.Service, name))
     for name in ("_note_fatal_gpu_exit", "_note_crash_loop", "_engine_last_words", "_crash_loop_text", "ensure_loaded"):

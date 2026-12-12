@@ -36,14 +36,22 @@ class CoderNamed(unittest.TestCase):
         self.assertEqual(drafting.choice_of("auto", family="coder", backend="cuda"), "mtp")
         self.assertEqual(drafting.choice_of("auto", model_name=CODER, backend="cuda"), "mtp")
 
-    def test_swift_and_nvfp4_stay_refused(self):
-        for name in ("qwen3.8-flash-next-nvfp4-nvfp4", "swift-1.5-iq2_xs", "qwen3.8-flash-next-swift-iq2_xs"):
+    def test_swift_runs_dflash2_when_named_and_nvfp4_stays_refused(self):
+        # the fork lane (drafting.EXPERIMENTAL_FAMILIES): a start that NAMES DFlash2 also runs it on a swift fine-tune (the
+        # drafter's architecture); Auto never does.  NVFP4 stays refused, and so does a flash-next name with a swift tail.
+        for name in ("qwen3.8-flash-next-nvfp4-nvfp4", "qwen3.8-flash-next-swift-iq2_xs"):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
                 cfg, data, _mtp = self.run_config(name, tmp, "dflash2")
                 d = drafting.apply(cfg, data_dir=data, backend="cuda", archs=["sm_89"])
                 self.assertEqual((d.drafter, d.note), ("mtp", drafting.NOT_SUPPORTED))
-        for family in ("swift", "nvfp4", "qwen36"):
+        with self.subTest(name="swift-1.5-iq2_xs"), tempfile.TemporaryDirectory() as tmp:
+            cfg, data, _mtp = self.run_config("swift-1.5-iq2_xs", tmp, "dflash2")
+            d = drafting.apply(cfg, data_dir=data, backend="cuda", archs=["sm_89"])
+            self.assertEqual((d.drafter, d.note), ("dflash2", ""))
+        for family in ("nvfp4", "qwen36"):
             self.assertEqual(drafting.choice_of("dflash2", family=family, backend="cuda"), "mtp", family)
+        self.assertEqual(drafting.choice_of("dflash2", family="swift", backend="cuda"), "dflash2", "the fork's experimental lane runs a named DFlash2 on swift")
+        self.assertEqual(drafting.choice_of("auto", family="swift", backend="cuda"), "mtp", "Auto never does")
 
     def test_the_named_rule(self):
         self.assertFalse(drafting.supported_model(CODER))

@@ -289,7 +289,7 @@ test('Loop and the Qwen4 rows are hidden for every other family and for a custom
   const natives = src('server/native-settings.mjs');
   assert.match(natives, /id:'effort',label:'Effort by default',group:'Responses',type:'enum',choices:\['off','low','high','xhigh'\]/);
   assert.match(natives, /id:'q4_loop',label:'Loop \(2 steps\)',group:'Serving',type:'enum',choices:\['off','on'\]/);
-  assert.match(natives, /APP_OWNED_FIELDS=\[[^\]]*'q4_mtp','q4_loop'\]/);
+  assert.match(natives, /APP_OWNED_FIELDS=\[[^\]]*'q4_mtp','q4_loop','ds_experts'\]/);   // the fork keeps ds_experts app-owned after q4_loop
   assert.ok(!/tok\/s/.test(models.slice(models.indexOf('function Qwen4Plan'), models.indexOf('function LingPlan'))), 'the app prints no speed figure');
 });
 

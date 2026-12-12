@@ -91,8 +91,10 @@ def vectors() -> dict:
                 row = {"model": model, "backend": backend, "card": card,
                        "shows": sorted(s.id for s in speed_switches.applicable(cfg, [g], backend) if not s.terminal_only)}
                 switches.append(row)
-    names = [{"name": n, "supported": bool(drafting.supported_model(n, None)), "named": bool(drafting.supported_model(n, None, named=True))} for n in _NAMES]
-    families = [{"family": f, "supported": bool(drafting.supported_model(None, f)), "named": bool(drafting.supported_model(None, f, named=True))}
+    # "named" = a start that NAMES DFlash2 runs it: the fork lane's EXPERIMENTAL_FAMILIES (swift) count there too (the experimental
+    # argument, as can_run_dflash2 passes it); Auto never does, so "supported" stays without them.
+    names = [{"name": n, "supported": bool(drafting.supported_model(n, None)), "named": bool(drafting.supported_model(n, None, True, named=True))} for n in _NAMES]
+    families = [{"family": f, "supported": bool(drafting.supported_model(None, f)), "named": bool(drafting.supported_model(None, f, True, named=True))}
                 for f in ("qwen", "gyro", "unsloth", "swift", "coder", "nvfp4")]
     return {"cards": _CARDS, "models": _MODELS, "switches": switches, "names": names, "families": families}
 
