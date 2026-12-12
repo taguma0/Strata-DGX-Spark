@@ -4,7 +4,7 @@ Raw results and short reports from measurement runs, one folder per run, named b
 the Strata version, hardware and method of its own day, and none is a statement about a later release. Current numbers are in the
 [docs](../README.md) and the [README](../../README.md); how to measure is in [BENCHMARK_PROTOCOL.md](../BENCHMARK_PROTOCOL.md).
 
-This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 183 folders and 3 loose files, 2610 files in all.
+This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 214 folders and 3 loose files, 2675 files in all.
 
 
 ## 2026-09
@@ -165,14 +165,32 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | --- | --- | ---: |
 | [2026-11-07-community-rtx-4060-ti-plus-rtx-3090-ud-q5-k-xl](2026-11-07-community-rtx-4060-ti-plus-rtx-3090-ud-q5-k-xl/) | Community benchmark on NVIDIA GeForce RTX 4060 Ti + NVIDIA GeForce RTX 3090 | 3 |
 | [2026-11-14-rdna2-pcie-auto](2026-11-14-rdna2-pcie-auto/) | PcieAuto on gfx103x: the decode miss split from the CPU pool's speed (#4007) | 3 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-2](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-2/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-3](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-3/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gb1](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gb1/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gb2](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gb2/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gc1](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gc1/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gc2](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-gc2/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-np1a](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-np1a/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-np1b](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-np1b/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-s1](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-s1/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-s2](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-s2/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-t1](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-t1/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-t2](2026-11-19-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-4-t2/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-11-20-q36-kv-precision](2026-11-20-q36-kv-precision/) | q36 --kv fp32/fp16/fp8/fp4 — memory width for the K/V cache | 1 |
 | [2026-11-20-standard-rtx-3090-7c2c22d0](2026-11-20-standard-rtx-3090-7c2c22d0/) | Strata standard benchmark: NVIDIA GeForce RTX 3090 | 7 |
+| [2026-11-22-b1-polystrata-ab](2026-11-22-b1-polystrata-ab/) | B1 adoption A/B on GB10 (PolyStrata-technique shortlist, 2026-11-22) | 1 |
 | [2026-11-22-community-rtx-4090-qwen3-8-flash-next-unsloth-ud-iq3-xxs](2026-11-22-community-rtx-4090-qwen3-8-flash-next-unsloth-ud-iq3-xxs/) | Community benchmark on NVIDIA GeForce RTX 4090 | 3 |
 | [2026-11-22-community-rx-9070-xt](2026-11-22-community-rx-9070-xt/) | Community benchmark on Radeon RX 9070 XT 16 GB (gfx1201), Linux, Strata 0.2.20 | 34 |
 | [2026-11-22-standard-rtx-5060-ti-31ebb369](2026-11-22-standard-rtx-5060-ti-31ebb369/) | Strata standard benchmark: NVIDIA GeForce RTX 5060 Ti | 8 |
+| [2026-11-23-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs](2026-11-23-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-11-23-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-3](2026-11-23-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-3/) | Community benchmark on NVIDIA GB10 | 3 |
 | [2026-11-23-standard-rx-9070-xt-3900x-0e6041d3](2026-11-23-standard-rx-9070-xt-3900x-0e6041d3/) | Strata standard benchmark: AMD Radeon | 8 |
 | [2026-11-23-standard-rx-9070-xt-3900x-1e463ce6](2026-11-23-standard-rx-9070-xt-3900x-1e463ce6/) | Strata standard benchmark: AMD Radeon | 8 |
 | [2026-11-23-standard-rx-9070-xt-3900x-bbb73d60](2026-11-23-standard-rx-9070-xt-3900x-bbb73d60/) | Strata standard benchmark: AMD Radeon | 8 |
+| [2026-11-26-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs](2026-11-26-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs/) | Community benchmark on NVIDIA GB10 | 3 |
 
 ## 2026-12
 
@@ -209,6 +227,24 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [2026-12-06-standard-gtx-1080-ti-plus-quadro-p6000-9147f80d](2026-12-06-standard-gtx-1080-ti-plus-quadro-p6000-9147f80d/) | Strata standard benchmark: NVIDIA GeForce GTX 1080 Ti, Quadro P6000 | 7 |
 | [2026-12-06-standard-rtx-3090-qwen4-ultra](2026-12-06-standard-rtx-3090-qwen4-ultra/) | [Benchmark] Qwen4-35B-A3B Ultra on RTX 3090 (Ampere, sm_86): standard results + Loop silently off when model_name is changed | 1 |
 | [2026-12-06-standard-rtx-4070-ti-20261206T084831Z-8a415bcd](2026-12-06-standard-rtx-4070-ti-20261206T084831Z-8a415bcd/) | Strata standard benchmark: NVIDIA GeForce RTX 4070 Ti | 9 |
+| [2026-12-12-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](2026-12-12-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-2](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-2/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-3](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-3/) | Community benchmark on NVIDIA GB10 | 2 |
+
+## undated
+
+| Folder | What | Files |
+| --- | --- | ---: |
+| [ab-aux-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-aux-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-base-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-base-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-base2-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-base2-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-batch2-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-batch2-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-batch2aux-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-batch2aux-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-expdec-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-expdec-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-msgb-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-msgb-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-qsa-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-qsa-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-tail-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-tail-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
 
 ## Loose files
 
