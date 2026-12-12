@@ -7272,6 +7272,31 @@ class ClaudeCodeBillingStamp(unittest.TestCase):
                                                          "tools": tools}))
         self.assertEqual(ids[1][:len(first) - 8], first[:len(first) - 8])   # all but the generation header
 
+class RunConfigReadOnlySwitch(unittest.TestCase):
+    """fork lane: the run config's own env.STRATA_RUN_CONFIG_RO raises the serve-side switch at start
+    (the env block normally reaches only the engine child); off/absent keeps the process-env answer."""
+
+    def test_the_configs_own_env_counts(self):
+        import serve.server as S
+        for body, want in (({"env": {"STRATA_RUN_CONFIG_RO": "1"}}, True),
+                           ({"env": {"STRATA_RUN_CONFIG_RO": "true"}}, True),
+                           ({"env": {"STRATA_RUN_CONFIG_RO": "0"}}, False),
+                           ({"env": {}}, False),
+                           ({}, False)):
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                json.dump(body, f)
+                path = f.name
+            try:
+                self.assertIs(S.run_config_ro_switch(path), want)
+            finally:
+                os.unlink(path)
+
+    def test_missing_or_broken_answers_false(self):
+        import serve.server as S
+        self.assertIs(S.run_config_ro_switch(None), False)
+        self.assertIs(S.run_config_ro_switch("/nonexistent-strata-run-config.json"), False)
+
+
 class RunConfigReadOnly(unittest.TestCase):
     """the fork's STRATA_RUN_CONFIG_RO: GET /config answers 404 (the web app hides the Model settings card)
     and POST /config answers 403 for every client, the API key holder included; off keeps the stock behavior."""

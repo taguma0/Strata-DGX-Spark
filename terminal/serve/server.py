@@ -476,6 +476,18 @@ VISION_READY_S = _timeout_env("STRATA_VISION_READY_S", 300.0)
 VISION_ENCODE_S = _timeout_env("STRATA_VISION_ENCODE_S", 300.0)
 ENGINE_READY_S = _timeout_env("STRATA_ENGINE_READY_S", 900.0)
 RUN_CONFIG_RO = os.environ.get("STRATA_RUN_CONFIG_RO", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def run_config_ro_switch(cfg_path) -> bool:
+    """fork lane (DGX Spark): the run config's own "env" can raise serve's STRATA_RUN_CONFIG_RO. The env block
+    normally reaches only the engine child (it is applied at spawn), and the module answer above reads serve's own
+    process environment once at import; a serve runs exactly one --config, so asking that file at start is exact.
+    An unreadable or broken file answers False (the process environment stays the other way in)."""
+    try:
+        cfg = json.loads(Path(str(cfg_path)).read_text(encoding="utf-8-sig")) if cfg_path else {}
+    except (OSError, ValueError):
+        return False
+    return str((cfg.get("env") or {}).get("STRATA_RUN_CONFIG_RO", "")).strip().lower() in ("1", "true", "yes", "on")
 # #7060: ENGINE_READY_S (config "engine_ready_s", STRATA_ENGINE_READY_S) is how long a start may go WITHOUT A SIGN OF LIFE, not
 # how long it may take in all: a model read from a slow disk can need much longer than 15 minutes.  A sign of life is a new line in the
 # engine's log or more bytes read from disk by the engine process; each one moves the deadline to ENGINE_READY_S after it.  The whole
@@ -10282,6 +10294,11 @@ def _main(argv=None, *, lifecycle_event=None, interrupt_exit_code: int = 0) -> i
                          "(also \"loop_direct_t1\": true in the config)")
     launch_args = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(launch_args)
+    # fork lane (DGX Spark): let the run config's own env enable the read-only switch (run_config_ro_switch);
+    # the handlers read the module global at request time, so raising it here - before anything binds - is enough.
+    global RUN_CONFIG_RO
+    if not RUN_CONFIG_RO:
+        RUN_CONFIG_RO = run_config_ro_switch(getattr(a, "config", None))
     if a.engine == "strata" and (_rt := rttime_limit_note()):   # #3238: say it before the first unexplained -9
         print("[strata] WARNING: " + _rt, flush=True)
     global OPENS_BROWSER
