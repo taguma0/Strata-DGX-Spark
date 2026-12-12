@@ -35,8 +35,22 @@ echo "wrote terminal/engine/strata-stdbuf"
 # exe carries that absolute path, so no component/feed pin is involved). rm -f before cp:
 # unlinking a running exe is legal and beats "Text file busy" on a live serve.
 #
-# Default shapes: inkling2 q4lite. Pick per run:  ./build.sh q4lite | ./build.sh inkling2 hy4
-for shape in ${*:-inkling2 q4lite}; do
+# q4gguf (Qwen4-35B-A3B, the GGUF builds: Unsloth UD-* / ISTA GSQ-RCO-* / SC117, the
+# --pack/--native/--ple-gguf lane of docs/QWEN4_35B.md) is the SAME engine sources as the main
+# build but compiled for the OTHER geometry: -DSTRATA_GEOMETRY=q4_lite. The main
+# terminal/engine/strata is a flash_next build (its CMakeCache says so) and the q4_lite expert
+# shapes fail its guard at start ("native experts: expert geometry is not whole blocks":
+# strata::core::kCompiledGeometry is Flash-Next's, so 2048/256 miss the block division);
+# strata-q4-lite above is the .strata tier's standalone host and does not know --pack
+# ("unknown option"). So a Qwen4 GGUF run config needs THIS program:
+#   cmake -S engine -B engine/build-q4gguf -DSTRATA_GEOMETRY=q4_lite ... (below), target strata
+# The exe installs to terminal/engine/strata-q4-gguf (NOT over terminal/engine/strata, which
+# stays the flash_next engine of the Flash-Next lane). A run config of the lane carries that
+# absolute path in "exe" plus arch "qwen4exp_q4_lite"; see terminal/strata-sc117-*.json.
+# Incremental by design: the cmake cache in engine/build-q4gguf survives; do NOT wipe it here.
+#
+# Default shapes: inkling2 q4lite q4gguf. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
+for shape in ${*:-inkling2 q4lite q4gguf}; do
   case "$shape" in
     q4lite|q4_lite)
       ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(';'.join(str(a) for a in g.get('archs', [g['arch']])))")
@@ -45,6 +59,17 @@ for shape in ${*:-inkling2 q4lite}; do
       rm -f terminal/engine/strata-q4-lite
       cp -p engine/build-q4lite/strata-q4-lite terminal/engine/strata-q4-lite
       terminal/engine/strata-q4-lite --version
+      ;;
+    q4gguf|q4-gguf|q4_gguf)
+      ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(';'.join(str(a) for a in g.get('archs', [g['arch']])))")
+      cmake -S engine -B engine/build-q4gguf -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DSTRATA_ENABLE_CUDA=ON -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_BUILD_TESTS=OFF \
+        "-DCMAKE_CUDA_ARCHITECTURES=$ARCH" -DSTRATA_GEOMETRY=q4_lite
+      cmake --build engine/build-q4gguf --target strata
+      rm -f terminal/engine/strata-q4-gguf
+      cp -p engine/build-q4gguf/strata terminal/engine/strata-q4-gguf
+      ls -l terminal/engine/strata-q4-gguf
+      echo "q4-gguf built for arch $ARCH at geometry q4_lite (Qwen4 GGUF lane run configs point their exe here)"
       ;;
     *)
       (cd terminal && .venv/bin/python -c "import setup; setup.build_shape_engine('$shape', setup.gpu_info(), False, 13, True)")
