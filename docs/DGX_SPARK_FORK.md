@@ -154,19 +154,15 @@ The Arm64 / GB10 kernel layer - the heart of the fork.
 
 ## Setup, tests and data (21 files)
 
-- `terminal/setup.py`: ARM64 detection as a test-overridable global (golden-style tests set `setup.ARM64 = False`
-  to describe an x86 PC on any host - upstream reads `machine()` live and its tests carry no Arm handling, so
-  without the global these fork-run tests break on Spark hardware), NEON as the Arm baseline in place of the AVX
-  checks, the machine model suffixed "(Arm64, NEON)", and `eng = None if ... or ARM64`: on Arm the engine is
-  always built from this checkout, because the ready-made aarch64 engine of the signed update feed (upstream's
-  own Spark path since 0.2.7.1) carries none of the fork's SDOT kernels. The GB10 VRAM count itself is upstream's (`gpus()` handles the `[N/A]` as unified
-  memory, Strix-Halo style); an earlier fork rule counting a quarter of the RAM became dead code and was
-  removed once upstream's own handling landed in the sync.
-- `terminal/strata_control/drafting.py`: Swift (UkisAI's fine-tune of the same weights - same hidden size,
-  vocabulary and experts layout) joins `EXPERIMENTAL_FAMILIES`: a start that NAMES `dflash2` runs the DFlash2
-  drafter, Auto keeps the MTP. `supported_model` grew an `experimental` argument for it - the starts that name
-  the drafter pass it, Auto never does. Upstream refuses Swift there (no acceptance numbers, MTP only); the
-  fork's acceptance record is [docs/SWIFT-DF2-GB10-2026-11-04.md](SWIFT-DF2-GB10-2026-11-04.md) (gx10, 2026-11-04).
+- `terminal/setup.py`: ARM64 detection as a test-overridable global, NEON as the Arm baseline in place of
+  the AVX checks, the machine model suffixed "(Arm64, NEON)", and `eng = None if ... or ARM64`: on Arm the
+  engine is always built from this checkout, because the signed feed's ready-made aarch64 engine carries none
+  of the fork's SDOT kernels. The GB10 VRAM count is upstream's (`gpus()` handles the `[N/A]` as unified
+  memory); the fork's old quarter-of-RAM rule was removed as dead code.
+- `terminal/strata_control/drafting.py`: Swift joins `EXPERIMENTAL_FAMILIES`: a start that names
+  `dflash2` runs the DFlash2 drafter, Auto keeps the MTP. `supported_model` grew an `experimental` argument -
+  the starts that name the drafter pass it, Auto never does. Upstream treats Swift as MTP-only; the fork's
+  acceptance record is [docs/SWIFT-DF2-GB10-2026-11-04.md](SWIFT-DF2-GB10-2026-11-04.md).
 - `terminal/strata_control/app_policy.py`: the policy-vector dump counts the experimental families in its
   `named` column (`supported_model(..., experimental=True, named=True)`), so a Swift start that names
   DFlash2 answers named there too.
@@ -174,21 +170,16 @@ The Arm64 / GB10 kernel layer - the heart of the fork.
   `STRATA_NO_IQ2XS` / `STRATA_NO_IQ3S` / `STRATA_NO_IQ3XXS`) are registered as `research` entries (owner
   `kernels/cpu`), and `STRATA_NO_IQ4NL` now lists the fork's two read sites; the rest of the file's delta is
   regenerated line numbers following the fork's engine edits.
-- `terminal/tools/test_setup_*.py` (11): ten carry one pin - `setup.ARM64 = False` - so they describe an
-  x86-64 PC whatever machine runs them (the CUDA repo URL, `cpu_floor`'s gate and the feed-engine path read the
-  global from setup.py). The golden test also normalizes the host-derived `vision.threads` out of the recorded
-  Unsloth UD-Q4_K_XL golden configs on non-WIN hosts (and the Windows-recorded `.exe` suffixes on Linux);
-  `test_setup_sycl` carries no pin - its entire delta is dropping upstream's xe/i915 expert-profile ranking
-  test.
-- `terminal/tests/terminal/test_drafting*.py` (3): not adaptations - behavior tests of `EXPERIMENTAL_FAMILIES`
-  above: naming `dflash2` on a swift model runs the drafter with no note, the auto path keeps the MTP, and
-  NVFP4 stays refused.
-- `terminal/tools/test_no_llama_download.py`, `terminal/tests/terminal/test_bench_standard.py`: fallout fixes
-  for the Removed-from-upstream pass below - both read a deleted file directly (the `backends.yml` workflow,
-  the `BENCH.bat` launcher) and failed with `FileNotFoundError` until the dead entries came out.
-- `terminal/serve/test_telemetry_intel.py`: the minimal-server CI fix - it asserted the bare `_Nvml` where the
-  fork's `gpu_reader` hands out the GB10 wrapper `_Nvidia` (composition, not a subclass). The sibling fix on
-  `test_abort_sync.py`'s `sys.path` import is no longer a delta (upstream landed its own guard in 0.2.21).
+- `terminal/tools/test_setup_*.py` (11): ten pin `setup.ARM64 = False` so they describe an x86-64 PC on any
+  host; the golden test normalizes the host-derived `vision.threads` and the Windows-recorded `.exe` suffixes
+  out of the recorded golden configs; `test_setup_sycl` drops upstream's xe/i915 expert-profile ranking test.
+- `terminal/tests/terminal/test_drafting*.py` (3): behavior tests of `EXPERIMENTAL_FAMILIES` - a named
+  `dflash2` on a swift model runs the drafter, the auto path keeps the MTP, NVFP4 stays refused.
+- `terminal/tools/test_no_llama_download.py`, `terminal/tests/terminal/test_bench_standard.py`: removed the
+  dead references to files deleted from upstream (the `backends.yml` workflow, `BENCH.bat`) that failed with
+  `FileNotFoundError`.
+- `terminal/serve/test_telemetry_intel.py`: asserts on the fork's `_Nvidia` wrapper instead of the bare
+  `_Nvml` - the fork's `gpu_reader` hands out a composition wrapper, not a subclass.
 
 ## App (6 files)
 
