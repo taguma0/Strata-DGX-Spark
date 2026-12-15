@@ -68,34 +68,28 @@ The Arm64 / GB10 kernel layer - the heart of the fork.
 
 ## Serve: the VRAM load gate (9 files)
 
-- `terminal/serve/server.py` (the `vram_fit_start_need` wiring), `terminal/serve/server_parts/engines.py`,
-  `terminal/strata_control/vram_fit.py` (+**added** `terminal/serve/test_vram_load_gate.py`,
-  `terminal/serve/test_evict_peers.py`, `terminal/serve/test_observed_vram.py`,
-  `terminal/serve/test_telemetry_unified.py`, **modified** `terminal/serve/telemetry.py` and
-  `terminal/serve/test_crash_loop_restart.py`): the model **load** gate.
-  `vram_need` raises the gate line above `min_free_vram_mib` - a number, or `"auto"`: `vram_fit.start_need_mib()`
-  prices the model's own floor, and a start's **measured footprint** - the card's free VRAM around the start,
-  kept under the engine-arguments hash in `strata-vram-observed.json` beside the engine's log - raises that
-  line to what the last real run of these arguments really took, the higher of the two deciding.  The floor
-  alone is no footprint when `--expert-cache` fills eagerly: on this machine it priced 8.2 GiB where the pack
-  takes ~54 GiB.  `load_wait_s` lets an unloaded model wait for the card to come back instead of failing
-  (503 + `Retry-After` as before).  On GB10 the "free VRAM" the gate
-  waits on comes from `terminal/serve/telemetry.py`'s unified card read: on a card whose total **is** the machine
-  RAM, `unified_used()` judges by `MemAvailable`, because the raw driver read (`cuMemGetInfo`, still cached and
-  still the reading for discrete frame buffers) counts the whole reclaimable page cache as used - on 2026-11-23 it
-  pinned 79.1 GiB "used" with 40 GiB of warm model page cache right there and every load timed out. NVML reports
-  no frame buffer at all on unified memory.
-  The **unload** side stays upstream's - on this machine an unload is expensive (the 46.84 GiB GPU expert
-  cache must be refilled; see the E2 entry above) - with one exception, the pressure eviction
-  `evict_on_pressure` (its keys are enumerated in the Config JSON section): a gate short on free VRAM asks
-  the machine's other strata servers for their GPU back.  The ask is the peer's own `POST /v1/unload`, so
-  that peer's busy/queued rules still guard its running requests; the only thing the route learns from a
-  fork server is `asked_by` - a server does not ask back, inside `evict_grace_s`, the peer that unloaded
-  it, that very request and its return being the ping-pong the grace is for.  Off by default, `--offline`
-  refuses it like `before_load`; the eviction is for carrying several models whose next request nobody
-  schedules - when who holds the GPU is known, `idle_unload_s` and `before_load` stay the cheaper way.
-  `test_crash_loop_restart.py`'s fake service stubs the gate's two reads (`vram_need_mib` -> `(0, "")`,
-  `observed_vram_key` -> `""`) so the crash-loop test stays gate-free.
+- **Modified**: `terminal/serve/server.py` (the `vram_fit_start_need` wiring),
+  `terminal/serve/server_parts/engines.py`, `terminal/strata_control/vram_fit.py`,
+  `terminal/serve/telemetry.py`
+- **Added**: `terminal/serve/test_vram_load_gate.py`, `terminal/serve/test_evict_peers.py`,
+  `terminal/serve/test_observed_vram.py`, `terminal/serve/test_telemetry_unified.py`
+- **Modified (test)**: `terminal/serve/test_crash_loop_restart.py` - stubs the gate's two reads so the
+  crash-loop test stays gate-free
+
+The **load** gate: `vram_need` raises the gate line above `min_free_vram_mib` - a MiB number, or `"auto"`,
+which prices the model's floor (`vram_fit.start_need_mib()`) and takes the higher of that and the start's
+measured footprint (the card's free VRAM around the start, kept in `strata-vram-observed.json` under the
+engine-arguments hash).  `load_wait_s` lets an unloaded model wait for the card to come back instead of
+failing (503 + `Retry-After` when it runs out - the wait contract is documented in
+[VRAM_ELASTIC.md](VRAM_ELASTIC.md)).  On GB10 the gate's free-VRAM reading comes from `telemetry.py`'s
+unified card read: `unified_used()` judges by `MemAvailable` instead of the raw `cuMemGetInfo` driver read,
+which counts the reclaimable page cache as used (NVML reports no frame buffer on unified memory).
+
+The **unload** side stays upstream's, with one addition: the `evict_on_pressure` pressure eviction - a gate
+short on free VRAM asks the machine's other strata servers to hand their GPU back, through each peer's own
+`POST /v1/unload` route, so the peer's busy/queued rules still guard its requests (`asked_by` and
+`evict_grace_s` stop the ask-back loop).  Off by default; `--offline` refuses it like `before_load`.  Its
+keys and defaults are in the Config JSON section.
 
 ## Serve: read-only run config (`server.py` + `test_server.py`)
 
