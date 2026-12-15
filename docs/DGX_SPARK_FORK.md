@@ -33,18 +33,13 @@ edit, not a fork delta.
 The Arm64 / GB10 kernel layer - the heart of the fork.
 
 - **Added** `engine/src/kernels/cpu/iq3xxs_neon.cpp`, `engine/src/kernels/cpu/iq4nl_neon.cpp` and their
-  `engine/src/kernels/cpu/iq3xxs_neon_parity.cpp` / `iq4nl_neon_parity.cpp` twins: the two tuned
-  SDOT kernels for the IQ3_XXS and IQ4_NL gate/up rows. Bit-identical to the ggml dots they replace,
-  1.26x (1 token) to 3.11x (4+) in isolation; end-to-end speed is unchanged because the expert windows are
-  DRAM/GPU-bound ([A/B record](../bench/results/2026-10-29-iq3xxs-neon-ab/RESULTS.md)). They stay because
-  the parity twins make the swap free, behind the kill switches `STRATA_NO_IQ3XXS` / `STRATA_NO_IQ4NL`
-  (`native_expert.cpp`).
+  `engine/src/kernels/cpu/iq3xxs_neon_parity.cpp` / `iq4nl_neon_parity.cpp` twins: tuned SDOT kernels for
+  the IQ3_XXS and IQ4_NL gate/up rows, behind the kill switches `STRATA_NO_IQ3XXS` / `STRATA_NO_IQ4NL`
+  ([A/B record](../bench/results/2026-10-29-iq3xxs-neon-ab/RESULTS.md)).
 - **Added** `engine/src/kernels/cpu/iq2xs_neon.cpp`, `iq2s_neon.cpp`, `iq3s_neon.cpp` (+parity twins) and the shared
   `engine/src/kernels/cpu/iq2_keven_signs.hpp` (2026-11-22): the IQ2_XS/IQ2_XXS/IQ2_S/IQ3_S gate/up rows on the same
-  SDOT method (types 21/22/17/16), all four bit-identical to ggml-cpu at nt=1..8, each behind a kill switch
-  (`STRATA_NO_IQ2XS` / `NO_IQ2S` / `NO_IQ3S`). The GB10 A/B (alternating fallback/kernel arms) is **decode-neutral**
-  (±0.2%); they stay enabled for IQ2-pack coverage
-  ([A/B record](../bench/results/2026-11-22-q2-neon/RESULTS.md)).
+  SDOT method (types 21/22/17/16), bit-identical to ggml-cpu, each behind a kill switch
+  (`STRATA_NO_IQ2XS` / `NO_IQ2S` / `NO_IQ3S`; [A/B record](../bench/results/2026-11-22-q2-neon/RESULTS.md)).
 - **Added** `engine/src/kernels/cpu/portable_stubs.cpp`: `ggml_fp16_to_fp32`, the CPU-pool probe answers the ARM64
   branch lacks when it compiles instead of upstream's generic non-x86 region (`cpu_gather_fast` and friends), and
   the `x86_only` stand-ins that keep a missing AVX kernel linkable - needed because the 0.2.16 release engine no
@@ -67,11 +62,9 @@ The Arm64 / GB10 kernel layer - the heart of the fork.
   precedent, the cost bound).
 - **Modified** `engine/src/program/generate.cpp` - **E2, model loading**: the mapped-read readahead
   (`advise_pairs`, `STRATA_FILL_AHEAD`, default 256) used to gate off for `--expert-cache-per-layer`, which is
-  what the Spark config deploys, so the cold profile fill faulted 24,576 blobs serially at 587 MB/s (73.1 s;
-  warm the same loop runs 9.3 GB/s - the fault stream is the whole cold boot). The advise now covers the
-  per-layer fill, masked to the pairs a layer actually admits: cold fill 2.9x faster, default on
-  ([E2 record](../bench/results/2026-11-05-e2-profile-fill-advise/README.md),
-  [startup phases](../bench/results/2026-11-05-serve-startup-time/README.md): warm restart 8.3 s).
+  what the Spark config deploys; the advise now covers the per-layer fill, masked to the pairs a layer
+  actually admits ([E2 record](../bench/results/2026-11-05-e2-profile-fill-advise/README.md),
+  [startup phases](../bench/results/2026-11-05-serve-startup-time/README.md)).
 
 ## Serve: the VRAM load gate (9 files)
 
