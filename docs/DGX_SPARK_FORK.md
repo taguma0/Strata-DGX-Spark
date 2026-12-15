@@ -209,10 +209,7 @@ GitHub plumbing that does not run (or does not make sense) on a fork: the 4 `ISS
 the seven scripts under `.github/ci/` (upstream's Inkling speed/chat harness, dropped when it arrived in the
 v0.2.21 merge), plus `tools/BENCH.bat`. (`intel-runner.yml` was in the deletion set when this page last
 read upstream; a later upstream merge restored upstream's copy and the fork now carries it - it is not in
-the delta.) Upstream remains the place to report issues. The deletions had fallout the first pass
-missed: two tests read the deleted files and broke (fixed as noted under Setup and tests), `setup.py`'s
-benchmark prompt offered the removed `BENCH.bat` (it names `./bench.sh` only now), and
-`vram_fit.py` carried a `ctx_label` helper nothing had ever called (removed with the rest).
+the delta.) Upstream remains the place to report issues.
 
 ## Root and tools (4 files)
 
