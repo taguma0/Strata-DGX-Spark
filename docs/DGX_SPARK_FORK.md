@@ -23,12 +23,10 @@ git ls-tree -r --name-only upstream/main  | grep -E '^(bench/results|docs/bench-
 comm -13 /tmp/bench-up.txt /tmp/bench-main.txt
 ```
 
-Regenerate the area lists and the bench index from the commands above - do not hand-extend them.  Use the
-merge-base, never `upstream/main`: the two-dot form counts upstream commits the fork has not merged yet
-(it drifted on 2026-11-19).  Then drop every file byte-identical to `upstream/main`
-(`git diff --quiet upstream/main main -- <path>`) - a carried post-base edit, not a fork delta.  The
-section counts below sum to the 88-file delta; `terminal/serve/server.py` carries several lanes and is
-counted once, under the VRAM load gate.
+Regenerate the area lists from the commands above - do not hand-extend them.  Use the merge-base, never
+`upstream/main` (the two-dot form counts commits the fork has not merged yet).  Then drop every file
+byte-identical to `upstream/main` (`git diff --quiet upstream/main main -- <path>`) - a carried post-base
+edit, not a fork delta.
 
 ## Engine (22 files)
 
