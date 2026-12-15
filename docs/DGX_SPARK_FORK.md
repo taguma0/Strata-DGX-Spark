@@ -1,22 +1,14 @@
 # What this fork changes over upstream Strata
 
-Upstream is [Niko1221/Strata](https://github.com/Niko1221/Strata), kept as the `upstream` remote (a local clone of it on the build host). The
+Upstream is [Niko1221/Strata](https://github.com/Niko1221/Strata), kept as the `upstream` remote. The
 [DGX Spark section of the README](../README.md#what-is-different-from-the-x86-64-build) states the
-substantive deltas; this page is the file-by-file version of the same claim, so a reviewer can check them
-against the code instead of trusting the prose.
+substantive deltas; this page is the file-by-file version of the same claim.
 
-220 files changed, 59124 insertions(+), 3299 deletions(-) as measured on 2026-12-15 against the merge-base
-with upstream - the `v0.2.31` release commit, the fork being merged through every upstream release up to and
-including v0.2.31 (fork tag `dgx-v0.2.31`). (The page measures itself, so a docs edit shifts the insertion
-count by its own size.) The benchmark records under `bench/results/` and `docs/bench-results/` are indexed in
-[DGX_SPARK_BENCH_RECORDS.md](DGX_SPARK_BENCH_RECORDS.md); the code-and-docs delta is **88 files (21 added, 51
-modified, 16 deleted)** - files whose fork version differs from current upstream; the merge-base and
-byte-identical counting rules are in Regenerating this page (the drop check removes nothing today: none of
-the 88 is byte-identical to `upstream/main`).
-
-One-way sync: every upstream release is merged on top of the port; nothing goes back.  The ledger is a
-file diff, never a commit log - releases arrive as cherry-picks, so `upstream/main..main` is mostly
-upstream's own authors.
+The fork is merged through every upstream release up to v0.2.31 (fork tag `dgx-v0.2.31`); measured against
+the `v0.2.31` merge-base on 2026-12-15: 220 files changed, 59124 insertions(+), 3299 deletions(-), of which
+the code-and-docs delta is **88 files (21 added, 51 modified, 16 deleted)**.  The benchmark records are
+indexed in [DGX_SPARK_BENCH_RECORDS.md](DGX_SPARK_BENCH_RECORDS.md); the counting rules are in
+[Regenerating this page](#regenerating-this-page).
 
 ## Regenerating this page
 
