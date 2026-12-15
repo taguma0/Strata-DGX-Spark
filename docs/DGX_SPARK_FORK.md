@@ -136,29 +136,21 @@ The Arm64 / GB10 kernel layer - the heart of the fork.
 ## Config JSON: the keys the fork adds (7)
 
 - `vram_need`, `load_wait_s` and the five pressure-eviction keys are the **only** keys the fork adds to the
-  serve config JSON (mechanics in the VRAM load gate section above; the set re-derived by a symmetric diff
-  of the `cfg.get(...)` key sets of the two `terminal/serve/server.py`, fork vs upstream).  The mechanical
-  diff also surfaces `layer_split` - that one is **upstream's** key (upstream reads it through
-  `layer_split_of()`; the fork's `vram_fit_start_need` reads it directly to skip pricing a split start),
-  not a key the fork adds.  Enumerated:
-  - `"vram_need"`: the load gate's own line - a MiB number, or `"auto"` (gating mechanics above). No default (off).
-  - `"load_wait_s"`: how long an unloaded model waits past the memory-settle wait for its line of free VRAM
-    (0: `vram_free_wait_s` alone).  Default 0.
-  - `"evict_on_pressure"`: the pressure eviction's master switch (off by default, `--offline` refuses it -
-    both above); with no line set it falls back to `vram_need: "auto"` as the compared line.
+  serve config JSON (mechanics: the VRAM load gate section above; the set re-derived by a symmetric diff
+  of the `cfg.get(...)` key sets of the two `terminal/serve/server.py`, fork vs upstream).  The same diff
+  surfaces `layer_split`, which is upstream's key - not fork-added.  Listed:
+  - `"vram_need"`: the load gate's line - a MiB number, or `"auto"`.  No default (off).
+  - `"load_wait_s"`: how long an unloaded model waits for its line of free VRAM past
+    `vram_free_wait_s` (0: that wait alone).  Default 0.
+  - `"evict_on_pressure"`: the pressure eviction's master switch (falls back to
+    `vram_need: "auto"` as the line when none is set).  Default off; `--offline` refuses it.
   - `"evict_peers"`: the servers to ask - `"http://host:port"` strings or objects `{"url", "api_key",
-    "priority", "protect"}`; `protect: true` never gets asked.  Default: none named.
-  - `"evict_discover"`: also find the machine's other `serve/server.py --port N` in `/proc` (Linux; empty
-    where there is no process table).  Default off.
-  - `"evict_order"`: `"idle"` (the peer idle longest first, by its own `/v1/status`
+    "priority", "protect"}` (`protect: true` is never asked).  Default: none named.
+  - `"evict_discover"`: also find the machine's other `serve/server.py --port N` in `/proc`.  Default off.
+  - `"evict_order"`: `"idle"` (the peer idle longest first, by its `/v1/status`
       `activity.last_request_at`) or `"priority"` (the config's `priority`, lower number first).
       Default `"idle"`.
-  - `"evict_grace_s"`: the ask-back grace (the ping-pong stop above).  Default 60.
-  Everything else the server reads from that file - `min_free_vram_mib`,
-  `idle_unload_s`, `lazy_load`, `fit_max_tokens`, the `before_load` hooks - is upstream's.
-  Adjacent, but not config keys: `STRATA_RUN_CONFIG_RO` is an environment
-  variable (the read-only run config section above), and the fork adds **no** key to the run-config schema
-  (`terminal/serve/runconfig.py`).
+  - `"evict_grace_s"`: the ask-back grace.  Default 60.
 
 ## Setup, tests and data (21 files)
 
