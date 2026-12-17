@@ -16,7 +16,8 @@ export function resolveDrafter(choice: string | null | undefined, family: string
   const fam = String(family);
   const sup = served === true && DRAFTING_FAMILIES.includes(fam);
   const exp = served === true && DRAFTING_EXPERIMENTAL.includes(fam);
-  // #5240: the Coder runs DFlash2 when it is chosen by name (strata_control/drafting.py NAMED_ONLY_FAMILIES); it has no Drafting dropdown, Auto stays the MTP there
+  // #5240: the Coder runs DFlash2 when it is chosen by name (strata_control/drafting.py NAMED_ONLY_FAMILIES); under Auto, Control decides per card at the start (AUTO_DFLASH2_NAMED),
+  // so the screen's own guess for the Coder's Auto stays the MTP (the safe sizes) and the start says which drafter ran
   const named = served === true && c === 'dflash2' && DFLASH2_NAMED_FAMILIES.includes(fam);
   if (c === 'dflash2') return sup || exp || named ? 'dflash2' : 'mtp';
   if (!sup) return 'mtp';
@@ -27,9 +28,10 @@ export function resolveDrafter(choice: string | null | undefined, family: string
 /** What was measured on this kind of card (Control's words): tested = faster on some text and slower on others, slower = slower on every prompt. */
 export interface Dflash2Support { level: 'tested' | 'slower' | 'untested'; line: string }
 
-/** The choices for a model, or null when there is nothing to choose (no dropdown). */
+/** The choices for a model, or null when there is nothing to choose (no dropdown). The Coder has the dropdown too (owner 2026-12-15, 0.2.32: "Auto = DFlash2 + menu"):
+ * its Auto is Control's (strata_control/drafting.py AUTO_DFLASH2_NAMED: DFlash2 on the cards it was measured faster on, the MTP elsewhere), and DFlash2 can be chosen by name. */
 export function draftingChoices(family: string | null | undefined, dflash2Served: boolean | null | undefined): string[] | null {
-  return (DRAFTING_FAMILIES.includes(String(family)) || DRAFTING_EXPERIMENTAL.includes(String(family))) && dflash2Served === true
+  return (DRAFTING_FAMILIES.includes(String(family)) || DRAFTING_EXPERIMENTAL.includes(String(family)) || DFLASH2_NAMED_FAMILIES.includes(String(family))) && dflash2Served === true
     ? ['auto', 'mtp', 'dflash2', 'off']
     : null;
 }
