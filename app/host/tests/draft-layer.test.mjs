@@ -47,7 +47,7 @@ test('withoutDraftLayer takes out --mtp, --spec-min-p and --batch-mtp and keeps 
 test('"Draft layer (MTP)" is a setting of the app, not frozen, and "MTP per request" is not frozen either', async () => {
   assert.ok(NATIVE_FIELDS.some(f => f.id === 'mtp' && f.type === 'boolean'));
   // the fork keeps ds_experts (the DeepSeek expert setting) app-owned: the UI row is gone (drafting.test.mjs), the key stays
-  assert.deepEqual(APP_OWNED_FIELDS.sort(), ['batchMtp', 'drafting', 'ds_experts', 'ling_mtp', 'ling_skip', 'mtp', 'q4_loop', 'q4_mtp']);
+  assert.deepEqual(APP_OWNED_FIELDS.sort(), ['batchMtp', 'drafting', 'ds_experts', 'ling_mtp', 'ling_skip', 'mtp', 'nemo_effort', 'q4_loop', 'q4_mtp']);
   const f = fixture();
   try {
     await f.native.refresh(true);
