@@ -56,7 +56,7 @@ export const QWEN4_LOOP_CHOICES = ['off', 'on'];
 export const QWEN4_LOOP_READY = Object.freeze({ 'strata/cuda': true, 'strata/hip': true, 'strata/metal': true, 'gguf/cuda': true, 'gguf/hip': false, 'gguf/metal': true });
 /** What the standalone strata-q4-lite engine (the .strata builds) takes today: mirrors terminal/strata_control/qwen4_family.py STRATA_BUILD_FLAG_READY (mtp, vision, loop); the GGUF build (UD-Q4_K_XL, the qwen4exp engine) has them all.
  *  False = "coming with the engine": the app writes no key, no flag, downloads no file for it. tests/qwen4-family.test.mjs parses the Python dict and pins this and src/lib/qwen4.ts to it. */
-export const QWEN4_STRATA_READY = Object.freeze({ mtp: true, vision: false, loop: true, parallel: false });
+export const QWEN4_STRATA_READY = Object.freeze({ mtp: true, vision: true, loop: true, parallel: false });
 /** What a .strata tier takes on a Mac (Metal): converted at install and run on `strata`, so the draft layer and pictures work; Loop is coming. Mirrors qwen4_family.py STRATA_METAL_READY (the host test pins the Python, this and src/lib/qwen4.ts). */
 export const QWEN4_STRATA_METAL_READY = Object.freeze({ mtp: true, vision: true, loop: true });
 /** The draft layer / pictures for a build on a backend: the GGUF build yes everywhere; a .strata tier by the standalone host's table (QWEN4_STRATA_READY), or on Metal by QWEN4_STRATA_METAL_READY. */
@@ -65,8 +65,9 @@ export const QWEN4_STRATA_SYCL_READY = Object.freeze({ mtp: true, vision: true, 
 const qwen4StrataTable = (backend, table, metalTable) => String(backend ?? '').toLowerCase() === 'metal' ? metalTable : String(backend ?? '').toLowerCase() === 'sycl' ? QWEN4_STRATA_SYCL_READY : table;
 export const qwen4MtpReady = (build, table = QWEN4_STRATA_READY, backend = undefined, metalTable = QWEN4_STRATA_METAL_READY) => isQwen4GgufBuild(build) ? true : ['compact', 'balanced', 'ultra'].includes(String(build ?? '').toLowerCase()) && qwen4StrataTable(backend, table, metalTable).mtp === true;
 /** Where a .strata tier READS pictures on the standalone host AND the app turns it on (0.2.29): CUDA only. CUDA was measured (RTX 5070, strata-q4-lite 0.1.76, Compact: pictures answered, decode unchanged until a picture is read; Control passes
- *  --vision-reserve-mib 0 on a card that cannot hold build + reader, qwen4_kind._with_vision_reserve). HIP reads pictures too, but the engine reserves card memory for the reader at START and Control sets no reserve flag there: an RX 7900 XT 20 GB, Ultra,
- *  rx7900 0.1.76 keeps 78.8% of the experts on the card instead of 97.3% and decodes 22.9 tok/s instead of 70.3, before any picture is sent. So HIP behaves as in 0.2.28 (no Read pictures offered, no --vision) until Control gives it the same reserve rule.
+ *  --vision-reserve-mib 0 on a card that cannot hold build + reader, qwen4_kind._with_vision_reserve). HIP reads pictures too, and the engine reserves card memory for the reader at START: on an RX 7900 XT 20 GB, Ultra, rx7900 0.1.76 it keeps 78.8% of the
+ *  experts on the card instead of 97.3% and decodes 22.9 tok/s instead of 70.3, before any picture is sent (measured on 0.2.29; the reserve flag came with the one engine, owner 2026-12-16). Since 0.2.34 no route reaches the standalone host (one engine on
+ *  AMD too), so the table default carries HIP like every other backend and QWEN4_STRATA_VISION_BACKENDS stays the escape hatch for a Control that must keep HIP off.
  *  The table above stays the default for a Control that does not say; Control's own word (the catalog row's `images`) is `engineReady`. */
 export const QWEN4_STRATA_VISION_BACKENDS = Object.freeze({ cuda: true, hip: false });
 export const qwen4VisionReady = (build, table = QWEN4_STRATA_READY, backend = undefined, metalTable = QWEN4_STRATA_METAL_READY, engineReady = undefined) => isQwen4GgufBuild(build) ? true : ['compact', 'balanced', 'ultra'].includes(String(build ?? '').toLowerCase()) && (qwen4StrataTable(backend, table, metalTable).vision === true || (engineReady === true && QWEN4_STRATA_VISION_BACKENDS[String(backend || 'cuda').toLowerCase()] === true));

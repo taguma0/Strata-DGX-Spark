@@ -13,7 +13,7 @@ export const qwen4LoopReady = (build?: string | null, backend?: string | null, t
   return (['compact', 'balanced', 'ultra'].includes(b) || isQwen4GgufBuild(b)) && table[`${isQwen4GgufBuild(b) ? 'gguf' : 'strata'}/${be}`] === true;
 };
 /** What the standalone strata-q4-lite engine (the .strata builds) takes today (qwen4_family.py STRATA_BUILD_FLAG_READY; server/qwen4.mjs mirrors it too; the host test pins the three together): false = "coming with the engine". The GGUF build has them all. */
-export const QWEN4_STRATA_READY: Readonly<Record<string, boolean>> = Object.freeze({ mtp: true, vision: false, loop: true, parallel: false });
+export const QWEN4_STRATA_READY: Readonly<Record<string, boolean>> = Object.freeze({ mtp: true, vision: true, loop: true, parallel: false });
 /** What a .strata tier takes on a Mac (Metal): converted at install and run on `strata`, so the draft layer and pictures work; Loop is coming (qwen4_family.py STRATA_METAL_READY; server/qwen4.mjs mirrors it too; the host test pins the three). */
 export const QWEN4_STRATA_METAL_READY: Readonly<Record<string, boolean>> = Object.freeze({ mtp: true, vision: true, loop: true });
 /** A .strata tier on Intel Arc runs on the main `strata` (one engine, owner 2026-12-14): the draft layer and pictures ON, Loop OFF as on the main route there (qwen4_family.py STRATA_SYCL_READY; server/qwen4.mjs mirrors it too; the host test pins the three). */

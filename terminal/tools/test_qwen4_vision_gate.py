@@ -1,6 +1,7 @@
 """Pictures for a .strata tier on the standalone host (strata-q4-lite --vision Vision.strata) are gated on the INSTALLED engine's version (qwen4_family.ENGINE_FEATURE_MIN["vision"]).
-The released engines (0.1.74 and older) exit 2 on `--vision`: they get no flag, no Vision file in the plan and no picture row; the same Control switches pictures on when the feed delivers
-an engine >= 0.1.75.  The GGUF build (UD) and a Mac tier (Metal converter) are not affected."""
+The table says the .strata tiers read pictures (d3a537ff6), and strata_vision_ready() is the table OR the installed engine's word (qwen4_family.ENGINE_FEATURE_MIN["vision"]).  The released engines (0.1.74 and
+older) exit 2 on `--vision`: pinned against a vision=False table they get no flag, no Vision file in the plan and no picture row; the same Control switches pictures on when the feed delivers an engine >= 0.1.75.
+The GGUF build (UD) and a Mac tier (Metal converter) are not affected."""
 from __future__ import annotations
 
 import sys
@@ -44,9 +45,15 @@ def on_engine(version):
 class VisionGate(unittest.TestCase):
     def test_the_threshold_is_the_new_engine(self):
         self.assertEqual(NEW, "0.1.75")
-        self.assertFalse(q4.STRATA_BUILD_FLAG_READY["vision"], "the table stays False: the installed engine decides")
+        self.assertTrue(q4.STRATA_BUILD_FLAG_READY["vision"], "the table says True (d3a537ff6): the engine takes --vision, and the installed engine only adds to it")
 
     def test_released_engine_reads_no_pictures_and_gets_no_flag(self):
+        # the released-engine gate is pinned against the old table (vision=False), the way this module puts the 0.2.33 AMD route back: the
+        # table now says True (d3a537ff6), and strata_vision_ready() is the table OR the engine's word, so the patch is what makes this a gate test again
+        with mock.patch.dict(q4.STRATA_BUILD_FLAG_READY, {"vision": False}):
+            self._released_engine_reads_no_pictures()
+
+    def _released_engine_reads_no_pictures(self):
         for version in RELEASED:
             with on_engine(version):
                 self.assertFalse(q4.strata_vision_ready(), version)

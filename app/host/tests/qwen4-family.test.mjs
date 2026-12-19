@@ -459,7 +459,7 @@ test('Loop (2 steps) is "coming" per model source and backend: one table, the Py
   assert.equal(qwen4Screen.nativeFieldShown('q4_loop', { isLing: false, isQwen4: true, ownQuant4: true }), true, 'visible, not hidden');
 });
 
-test('a .strata build: the engine takes the draft layer and the Loop, not pictures yet: one table in the Python, the server and the screens, pictures say "coming with the engine"', async () => {
+test('a .strata build: the engine takes the draft layer, the Loop and pictures (the table says so): one table in the Python, the server and the screens', async () => {
   const family = py('qwen4_family.py');
   const python = /STRATA_BUILD_FLAG_READY = \{([^}]*)\}/.exec(family)[1];
   const table = Object.fromEntries([...python.matchAll(/"(\w+)":\s*(True|False)/g)].map(m => [m[1], m[2] === 'True']));
@@ -467,7 +467,7 @@ test('a .strata build: the engine takes the draft layer and the Loop, not pictur
   assert.deepEqual({ ...QWEN4_STRATA_READY }, optional, 'server/qwen4.mjs mirrors the Python table');
   const screen = await bundle('./src/lib/qwen4');
   assert.deepEqual({ ...screen.QWEN4_STRATA_READY }, optional, 'src/lib/qwen4.ts mirrors it');
-  assert.deepEqual(optional, { mtp: true, vision: false, loop: true, parallel: false }, 'parallel requests are OFF for the released engines (0.1.74 exits 2 on --parallel; the Control turns them on by the installed engine version, qwen4_family.engine_has); the Loop (INT #48) and the draft layer (Q4-CORE #53/#56, `--mtp <MTP.strata> --spec 2`); pictures are not in the engine yet');
+  assert.deepEqual(optional, { mtp: true, vision: true, loop: true, parallel: false }, 'parallel requests are OFF for the released engines (0.1.74 exits 2 on --parallel; the Control turns them on by the installed engine version, qwen4_family.engine_has); the Loop (INT #48), the draft layer (Q4-CORE #53/#56, `--mtp <MTP.strata> --spec 2`) and pictures (d3a537ff6: the table says the engine reads them) are in the engine');
   assert.equal(QWEN4_STRATA_COMING_NOTE, /STRATA_COMING_NOTE = "([^"]+)"/.exec(family)[1]);
   for (const ready of [qwen4MtpReady, screen.qwen4MtpReady]) {
     for (const b of ['Compact', 'Balanced', 'Ultra']) assert.equal(ready(b), true, b);
@@ -475,7 +475,7 @@ test('a .strata build: the engine takes the draft layer and the Loop, not pictur
     assert.equal(ready('Nope'), false);
   }
   for (const ready of [qwen4VisionReady, screen.qwen4VisionReady]) {
-    for (const b of ['Compact', 'Balanced', 'Ultra']) assert.equal(ready(b), false, b);
+    for (const b of ['Compact', 'Balanced', 'Ultra']) assert.equal(ready(b), true, b);   // the table says the .strata tiers read pictures (d3a537ff6)
     assert.equal(ready('UD-Q4_K_XL'), true, 'the GGUF build reads pictures');
     assert.equal(ready('Nope'), false);
   }
@@ -486,7 +486,7 @@ test('a .strata build: the engine takes the draft layer and the Loop, not pictur
   assert.deepEqual({ ...screen.QWEN4_STRATA_METAL_READY }, metalTable, 'src/lib/qwen4.ts mirrors it');
   assert.deepEqual(metalTable, { mtp: true, vision: true, loop: true });
   for (const ready of [qwen4MtpReady, qwen4VisionReady, screen.qwen4MtpReady, screen.qwen4VisionReady]) {
-    const mtp = ready === qwen4MtpReady || ready === screen.qwen4MtpReady;          // the draft layer is ready on every backend; pictures only on a Mac for the .strata tiers
+    const mtp = ready === qwen4MtpReady || ready === screen.qwen4MtpReady;          // the draft layer and pictures are ready on every backend for the .strata tiers (the table says so; d3a537ff6)
     for (const b of ['Compact', 'Balanced', 'Ultra']) {
       assert.equal(ready(b, undefined, 'metal'), true, `${b} on a Mac`);
       assert.equal(ready(b, undefined, 'Metal'), true, 'the backend word is not case sensitive');
@@ -504,7 +504,7 @@ test('a .strata build: the engine takes the draft layer and the Loop, not pictur
   assert.equal(screen.qwen4VisionReady('Ultra', all), true);
   assert.equal(qwen4MtpReadyFor({ model_name: 'qwen4-35b-a3b-compact' }), true);
   assert.equal(qwen4MtpReadyFor({ model_name: 'qwen4-35b-a3b-ud-q4_k_xl' }), true);
-  assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'] }), false);
+  assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'] }), true);   // the table says the tier reads pictures (d3a537ff6)
   // the strata Loop spelling is `--loop 2 --loop-file PATH`: the server strips it with the other Loop flags
   assert.deepEqual({ ...QWEN4_STRATA_LOOP_FLAGS }, { passes: '--loop', file: '--loop-file' });
   assert.deepEqual(withoutQwen4Loop(['--model', '/m/Q.strata', '--loop', '2', '--loop-file', '/m/L', '--max-ctx', '8192']), ['--model', '/m/Q.strata', '--max-ctx', '8192']);
@@ -513,7 +513,7 @@ test('a .strata build: the engine takes the draft layer and the Loop, not pictur
   assert.match(control, /isQwen4\(cfg\)&&!qwen4MtpReadyFor\(cfg\)\)\{delete cfg\.q4_mtp;delete cfg\[QWEN4_MTP_KEY\];delete cfg\[QWEN4_MTP_MODE_KEY\];\}/);
   assert.match(control, /isQwen4\(cfg\)&&!qwen4VisionReadyFor\(cfg,undefined,controlPictures\(args\.model\)\)&&Array\.isArray\(cfg\.args\)\)cfg\.args=withoutQwen4Vision\(cfg\.args\)/);   // 0.2.29: the table is the default, Control's word (the catalog row's images) wins
   assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'], backend: 'cuda' }, undefined, true), true, 'Control says the engine reads pictures: a .strata tier on cuda reads them');
-  assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'], backend: 'hip' }, undefined, true), false, 'hip: the engine reserves card memory for the reader at start (RX 7900 XT: decode 70.3 -> 22.9 tok/s), so the app keeps it off');
+  assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'], backend: 'hip' }, undefined, true), true, 'hip: the table default carries it (d3a537ff6; the engine reserves card memory for the reader at start - RX 7900 XT: decode 70.3 -> 22.9 tok/s - and QWEN4_STRATA_VISION_BACKENDS stays the escape hatch for a Control that must keep it off)');
   assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'], backend: 'sycl' }, undefined, true), true, 'Intel Arc: one engine (owner 2026-12-14): the tier runs on the main strata, which reads pictures with the package CPU strata-vision (QWEN4_STRATA_SYCL_READY.vision, qwen4_family.main_route_reads_pictures)');
   assert.equal(qwen4VisionReadyFor({ args: ['--model', '/m/Qwen4-35B-A3B-Ultra.strata'], backend: 'cuda' }, undefined, false), false);
   const models = src('src/components/NativeModels.tsx');

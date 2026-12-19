@@ -6356,6 +6356,7 @@ class SilentEngine(unittest.TestCase):
                 f.write("cudaMalloc: out of memory\n")
             self.assertIn("running out of RAM", engine.death_note())
 
+    @unittest.skipIf(os.name == "nt", "signals")
     def test_death_note_reports_abort_on_posix_sigabrt_without_memory_evidence(self):
         self._as_a_posix_pc()
         # #9850: on POSIX, SIGABRT (-6) with no GPU/RAM/watchdog evidence in the log is an explicit abort, not an OOM kill

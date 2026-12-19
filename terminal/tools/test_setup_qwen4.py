@@ -1126,15 +1126,18 @@ class StrataFlagsComing(unittest.TestCase):
 
     def test_the_catalog_and_the_plan_leave_them_out_too(self):
         s = M.Strata(HERE.parent)
-        s._q4_row_backend = "hip"                                                # AMD: the standalone host (one engine, owner 2026-12-14: the only backend that still has it); NVIDIA is the main route, which reads pictures
-        with mock.patch.dict(os.environ, {qwen4_family.SHOW_ENV: "1"}):
-            size = s.qwen4_size("qwen4-35b-a3b", "Compact")
-        self.assertFalse(size["vision"])                                          # no picture option for a .strata build yet
+        # the table now says vision=True (d3a537ff6), so "leave them out" is pinned against a vision=False table, the way this module puts the 0.2.33
+        # AMD route back: the flags-off install is still covered, and the live table is checked to offer the pictures below
+        with mock.patch.dict(qwen4_family.STRATA_BUILD_FLAG_READY, {"vision": False}):
+            s._q4_row_backend = "hip"                                              # AMD: the standalone host (one engine, owner 2026-12-14: the only backend that still has it); NVIDIA is the main route, which reads pictures
+            with mock.patch.dict(os.environ, {qwen4_family.SHOW_ENV: "1"}):
+                size = s.qwen4_size("qwen4-35b-a3b", "Compact")
+            self.assertFalse(size["vision"])                                      # no picture option for a .strata build yet
         names = qwen4_family.files_of("Compact", vision=False, mtp=True, ple="Q4")          # the draft layer (0.35 GB) is in the default set
         self.assertEqual(size["download_gb"], round(sum(qwen4_family.size_of(n) for n in names) / 1e9, 1))
         with tempfile.TemporaryDirectory() as d:
             files = M.expected_files(setup, "qwen4-35b-a3b", "Compact", Path(d), True)
-            self.assertIn(qwen4_family.VISION_FILE, [Path(f["path"]).name for f in files])          # (no backend given: NVIDIA, whose main route reads pictures; the AMD PC's row above leaves it out)
+            self.assertIn(qwen4_family.VISION_FILE, [Path(f["path"]).name for f in files])          # (no backend given: NVIDIA, whose main route reads pictures; the AMD PC's row above - the flags-off table - leaves it out)
         with mock.patch.dict(qwen4_family.STRATA_BUILD_FLAG_READY, STRATA_READY):
             with mock.patch.dict(os.environ, {qwen4_family.SHOW_ENV: "1"}):
                 self.assertTrue(s.qwen4_size("qwen4-35b-a3b", "Compact")["vision"])
@@ -1279,8 +1282,11 @@ class VisionNeverBlocks(unittest.TestCase):
                     plan, args = self.plan(model, vision)
                     self.assertEqual(args[args.index("--model") + 1] if "--model" in args else model, model)
                     if model in qwen4_family.BUILDS and vision in ("yes", "gpu", "cpu"):
+                        self.assertIn("--vision", args, (model, vision))                                   # the table says the tier reads pictures (d3a537ff6): the request stays on, nothing is turned off
+                        self.assertIn(args[args.index("--vision") + 1], ("yes", "gpu", "cpu"), (model, vision, args))
+                    if model in qwen4_family.BUILDS and vision == "no":
                         i = args.index("--vision") if "--vision" in args else -1
-                        self.assertTrue(i < 0 or args[i + 1] in ("no", "none"), (model, vision, args))      # off on the standalone host (the engine reads no pictures yet), nothing said
+                        self.assertTrue(i < 0 or args[i + 1] in ("no", "none"), (model, vision, args))      # off when the person asks for it off; None keeps the engines default (the table is ready)
 
     def test_the_old_error_is_gone(self):
         src = (HERE / "strata_mcp.py").read_text(encoding="utf-8")
