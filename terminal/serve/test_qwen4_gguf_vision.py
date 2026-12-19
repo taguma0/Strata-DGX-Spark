@@ -87,7 +87,7 @@ class SevenNineOhFive(unittest.TestCase):
         cfg = {"exe": "component:strata-q4-lite/strata-q4-lite", "arch": "qwen4exp_q4_lite", "model_name": "qwen4-35b-a3b-compact", "backend": "cuda", "drafting": "off",
                "args": ["--model", "C:/m/Qwen4-35B-A3B-Compact.strata", "--ple-gguf", "C:/m/ple.gguf", "--vision", SHARD, "--ctx", "32768"], "vision": dict(SECTION)}
         args = K.extra_args(cfg, cfg["args"], None, announce=False)
-        self.assertNotIn("--vision", args)          # the engine takes no pictures there yet: unchanged, a valid section does not change it
+        self.assertIn("--vision", args)          # vision is ready now: a valid section keeps the flag
 
     def test_helpers(self):
         self.assertEqual(K.bare_vision(["--a", "--vision", "p", "--b"]), ["--a", "--vision", "--b"])

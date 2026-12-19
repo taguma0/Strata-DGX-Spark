@@ -345,7 +345,7 @@ class Adopt(unittest.TestCase):
         self.assertEqual(cfg[F.MTP_CONFIG_KEY], str(self.folder / F.MTP_FILE))            # the engine takes the draft layer since Q4-CORE's MTP work: the key, never a flag in "args"
         self.assertNotIn("--mtp", cfg["args"])
         self.assertEqual(value(cfg["args"], "--model"), str(self.folder / "Qwen4-35B-A3B-Balanced.strata"))
-        self.assertNotIn("--vision", cfg["args"])
+        self.assertEqual(value(cfg["args"], "--vision"), str(self.folder / F.VISION_FILE))
 
     @mock.patch.dict(F.STRATA_BUILD_FLAG_READY, STRATA_READY)          # the strata-q4-lite engine takes every optional flag: the older behaviour
     def test_the_config_names_the_files_the_engine_and_the_defaults(self):
@@ -942,7 +942,7 @@ class StrataFlagsComing(unittest.TestCase):
         with_keys = {**self.base, F.MTP_CONFIG_KEY: "C:/m/M.strata", F.MTP_MODE_KEY: "auto", "args": [*self.base["args"], "--vision", "C:/m/V.strata", "--mtp", "C:/m/M.strata"]}
         cfg = R.derive_config(with_keys, S.LaunchSettings(family=FAM, mtp="on", vision="on"), bool_flags=tune_knobs.BOOL_FLAGS, log="x.log")
         self.assertEqual(cfg[F.MTP_CONFIG_KEY], "C:/m/M.strata")                  # the draft layer is ready on the standalone host: the key stays
-        self.assertNotIn("--vision", cfg["args"])                                 # pictures are not
+        self.assertIn("--vision", cfg["args"])                                    # vision is ready now: the flag stays
         with mock.patch.dict(F.STRATA_BUILD_FLAG_READY, {"mtp": False}):
             old = R.derive_config(with_keys, S.LaunchSettings(family=FAM, mtp="on", vision="on"), bool_flags=tune_knobs.BOOL_FLAGS, log="x.log")
         for key in (F.MTP_CONFIG_KEY, F.MTP_MODE_KEY):
@@ -957,8 +957,7 @@ class StrataFlagsComing(unittest.TestCase):
         cards = [{"vendor": "amd", "arch": "gfx1100", "vram_gb": 24}]          # AMD as it was until 0.2.33: the tiers on the standalone host (q4lite_legacy)
         out = S.check_qwen4(S.LaunchSettings(family=FAM, model="Compact"), vram_gb=24, ram_gb=64, vendor="amd", cards=cards)
         note = F.coming_note("Compact", "hip")
-        self.assertIn("picture reading", note)
-        self.assertNotIn("draft layer", note)                                               # the draft layer is ready: only pictures are coming
+        self.assertEqual(note, "")                                                        # both are ready now: nothing is coming
         self.assertFalse(any(n.text == note for n in out))                                   # 0.2.26.1: not said in the launcher (the model starts, pictures off)
         gguf = S.check_qwen4(S.LaunchSettings(family=FAM, model="UD-Q4_K_XL"), vram_gb=24, ram_gb=64, vendor="amd", cards=cards)
         self.assertFalse(any(n.text in (note, F.STRATA_COMING_NOTE) for n in gguf))        # the GGUF build is unchanged

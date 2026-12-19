@@ -1355,6 +1355,8 @@ def coming_note(build=None, backend=None) -> str:
     """The Terminal's line for what the engine of this build does not take yet: the draft layer and picture reading (both), or only one of them (the draft layer is ready on every backend now, so on
     CUDA and HIP only picture reading is left)."""
     mtp, vis = mtp_ready(build, backend), vision_ready(build, backend)
+    if mtp and vis:
+        return ""                                                              # both are in the engine: nothing is coming
     if mtp and not vis:
         return "Coming with the engine: picture reading is not in the engine for this build yet. It stays off for now."
     if vis and not mtp:

@@ -265,12 +265,15 @@ class SharedKvErrRecoveryTest(unittest.TestCase):
             restore_after_load=None,
             vision=None,
             vram_reserve=None,
+            vram_need="",
+            observed_vram_key=None,
+            observed_vram_path=None,
             loaded=lambda: False,
             _vision_down=lambda: False,
         )
         for name in ("FATAL_GPU_MAX", "FATAL_GPU_WINDOW_S", "CRASH_LOOP_MAX", "CRASH_LOOP_WINDOW_S", "LAYER0_WORDS"):
             setattr(svc, name, getattr(server.Service, name))
-        for name in ("_note_fatal_gpu_exit", "_note_crash_loop", "_engine_last_words", "_crash_loop_text", "ensure_loaded"):
+        for name in ("_note_fatal_gpu_exit", "_note_crash_loop", "_engine_last_words", "_crash_loop_text", "ensure_loaded", "vram_need_mib"):
             setattr(svc, name, getattr(server.Service, name).__get__(svc))
 
         svc.ensure_loaded()
