@@ -49,8 +49,8 @@ echo "wrote terminal/engine/strata-stdbuf"
 # absolute path in "exe" plus arch "qwen4exp_q4_lite"; see terminal/strata-sc117-*.json.
 # Incremental by design: the cmake cache in engine/build-q4gguf survives; do NOT wipe it here.
 #
-# Default shapes: inkling2 q4lite q4gguf. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
-for shape in ${*:-inkling2 q4lite q4gguf}; do
+# Default shapes: inkling2 q4lite q4gguf nemochonk-gguf. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
+for shape in ${*:-inkling2 q4lite q4gguf nemochonk-gguf}; do
   case "$shape" in
     q4lite|q4_lite)
       ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(';'.join(str(a) for a in g.get('archs', [g['arch']])))")
@@ -70,6 +70,21 @@ for shape in ${*:-inkling2 q4lite q4gguf}; do
       cp -p engine/build-q4gguf/strata terminal/engine/strata-q4-gguf
       ls -l terminal/engine/strata-q4-gguf
       echo "q4-gguf built for arch $ARCH at geometry q4_lite (Qwen4 GGUF lane run configs point their exe here)"
+      ;;
+    nemochonk-gguf|nemochonk_gguf)
+      # PR #10138 engine (engine/src/nemochonk/nc_main.cpp, community GGUF/safetensors).
+      # build_shape_engine does NOT know this shape (hy4/inkling2/ling32 only), so cmake
+      # directly. sm_121 (GB10) accepted even though the CMakeLists header says sm_120.
+      # -j 8: GB10 UMA is shared; parallel compile competes with resident models.
+      # Incremental by design: the cmake cache in engine/build-nemochonk-gguf survives.
+      # Named strata-nemochonk-gguf so it is not confused with the ncx component binary.
+      ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(g.get('archs', [g[arch]])[0])")
+      cmake -S engine/src/nemochonk -B engine/build-nemochonk-gguf -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CUDA_ARCHITECTURES=$ARCH"
+      cmake --build engine/build-nemochonk-gguf --target strata-nemochonk -j 8
+      rm -f terminal/engine/strata-nemochonk-gguf
+      cp -p engine/build-nemochonk-gguf/strata-nemochonk terminal/engine/strata-nemochonk-gguf
+      terminal/engine/strata-nemochonk-gguf --version
       ;;
     *)
       (cd terminal && .venv/bin/python -c "import setup; setup.build_shape_engine('$shape', setup.gpu_info(), False, 13, True)")
