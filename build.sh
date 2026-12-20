@@ -78,7 +78,7 @@ for shape in ${*:-inkling2 q4lite q4gguf nemochonk-gguf}; do
       # -j 8: GB10 UMA is shared; parallel compile competes with resident models.
       # Incremental by design: the cmake cache in engine/build-nemochonk-gguf survives.
       # Named strata-nemochonk-gguf so it is not confused with the ncx component binary.
-      ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(g.get('archs', [g[arch]])[0])")
+      ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(g.get('archs', [g['arch']])[0])")
       cmake -S engine/src/nemochonk -B engine/build-nemochonk-gguf -G Ninja \
         -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CUDA_ARCHITECTURES=$ARCH"
       cmake --build engine/build-nemochonk-gguf --target strata-nemochonk -j 8
