@@ -123,6 +123,9 @@ void print_usage() {
         "  --vram-experts-gb F    Cap VRAM expert cache per GPU in GiB (-1 = auto fill)\n"
         "  --vram-reserve-gb F    VRAM headroom per GPU in GiB (default: 0.375)\n"
         "  --elastic 0|1          Enable CUDA VMM elastic KV <-> experts VRAM borrowing (default: 0)\n"
+        "  --mmap-experts 0|1     Persist built host expert arena to <model_dir>/nc-mmap-cache/ and re-attach MAP_PRIVATE\n"
+        "                         PROT_READ so the cold tier is file-backed (kernel can evict pages -> less anonymous RAM).\n"
+        "                         GGUF models only; requires --promote > 0 and a VRAM cap below 100%% (default: 0)\n"
         "  --kv-init N            Initial mapped KV tokens when --elastic 1 (default: 4096)\n"
         "  --kv bf16|q8_0|q4_0    DSA K/V cache quantization format (default: bf16)\n"
         "  --promote N            Dynamic LRU expert promotion threshold in decode (default: 3, 0 = off)\n"
@@ -779,6 +782,10 @@ int main(int argc, char** argv) {
         else if (a == "--elastic") {
             const std::string v = nx();
             opts.elastic = (v == "1" || v == "on" || v == "true");
+        }
+        else if (a == "--mmap-experts") {
+            const std::string v = nx();
+            opts.mmap_experts = (v == "1" || v == "on" || v == "true");
         }
         else if (a == "--kv-init") opts.kv_init_tokens = std::max(256, std::atoi(nx().c_str()));
         else if (a == "--kv") {

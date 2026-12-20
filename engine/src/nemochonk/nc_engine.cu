@@ -20,7 +20,30 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <cerrno>
+#include <cctype>
+
 namespace strata::nemochonk {
+
+// ---- --mmap-experts (Design B): file-backed host expert cold tier ----
+// The built anonymous host arena is persisted to a derived file and re-attached MAP_PRIVATE PROT_READ,
+// so the kernel can evict cold pages back to disk (less anonymous RAM). Data is written first and the
+// header last (commit marker); any mismatch (magic/ver/fp/bytes/size) triggers a rebuild.
+static constexpr size_t   NC_MMAP_HDR_BYTES = 32;
+static constexpr uint64_t NC_MMAP_MAGIC     = 0x4E434D4D415001ULL; // "NCMAP\1"
+static constexpr uint32_t NC_MMAP_VER       = 1;
+
+struct NcMmapHeader {
+    uint64_t magic;
+    uint64_t fp;
+    uint64_t bytes;
+    uint32_t ver;
+    uint32_t pad;
+};
 
 // Tensor-core (nvcuda::wmma) kernels exist only for NVIDIA sm_80+. HIP reports gfx906 as "sm_90" (major 9), so a plain
 // sm_version >= 80 check would select kernels that are compiled out (empty bodies) on HIP: always false there.
@@ -154,6 +177,10 @@ struct MoeLayerWeights {
     // Variable-size contiguous host RAM arena holding experts (MXFP4, K-quant, or S4_K/S3_K/S2_K)
     std::unique_ptr<uint8_t[]> host_arena;
     size_t host_arena_bytes = 0;
+    // --mmap-experts: file-backed cold tier. When mmap_raw != nullptr the host_w* accessors read from
+    // this MAP_PRIVATE PROT_READ mapping instead of the (freed) anonymous arena.
+    uint8_t* mmap_raw   = nullptr; // base of [NC_MMAP_HDR_BYTES header | arena bytes]
+    size_t   mmap_bytes = 0;       // arena bytes covered by the mapping
     std::string ckpt_prefix;
     std::vector<HostExpertSlice> slices; // size 512
     bool pinned_mxfp4_no_host = false;
@@ -184,10 +211,11 @@ struct MoeLayerWeights {
     int  promo_slots[MAX_PROMO_BATCH] = {};
     cudaEvent_t promo_ev = nullptr;
 
-    const uint8_t* host_w1_p(int e) const { return host_arena.get() + slices[(size_t)e].w1_off; }
-    const uint8_t* host_w1_s(int e) const { return slices[(size_t)e].fmt == ExpertFmt::MXFP4 ? (host_arena.get() + slices[(size_t)e].s1_off) : nullptr; }
-    const uint8_t* host_w2_p(int e) const { return host_arena.get() + slices[(size_t)e].w2_off; }
-    const uint8_t* host_w2_s(int e) const { return slices[(size_t)e].fmt == ExpertFmt::MXFP4 ? (host_arena.get() + slices[(size_t)e].s2_off) : nullptr; }
+    const uint8_t* arena_base() const { return mmap_raw ? (mmap_raw + NC_MMAP_HDR_BYTES) : host_arena.get(); }
+    const uint8_t* host_w1_p(int e) const { return arena_base() + slices[(size_t)e].w1_off; }
+    const uint8_t* host_w1_s(int e) const { return slices[(size_t)e].fmt == ExpertFmt::MXFP4 ? (arena_base() + slices[(size_t)e].s1_off) : nullptr; }
+    const uint8_t* host_w2_p(int e) const { return arena_base() + slices[(size_t)e].w2_off; }
+    const uint8_t* host_w2_s(int e) const { return slices[(size_t)e].fmt == ExpertFmt::MXFP4 ? (arena_base() + slices[(size_t)e].s2_off) : nullptr; }
 
     uint8_t* gpu_slot_base(int slot, const ExpertBytes& eb) const { return d_expert_pool + (size_t)slot * eb.total(); }
     const uint8_t* gpu_w1_p(int slot, const ExpertBytes& eb) const { return gpu_slot_base(slot, eb); }
@@ -201,6 +229,84 @@ struct MoeLayerWeights {
     const uint8_t* peer_w2_p(int slot, const ExpertBytes& eb) const { return peer_w1_s(slot, eb) + eb.w1_scale; }
     const uint8_t* peer_w2_s(int slot, const ExpertBytes& eb) const { return peer_w2_p(slot, eb) + eb.w2_packed; }
 };
+
+static uint64_t nc_mmap_mix(uint64_t h, uint64_t v) { h ^= v; h *= 1099511628211ULL; return h; }
+
+static uint64_t nc_mmap_fingerprint(const MoeLayerWeights& m, int slots, int peer_slots,
+                                    bool promote_on, bool elastic_on,
+                                    const uint64_t* hot_counts, int num_experts,
+                                    const NcGgufDir& src) {
+    uint64_t h = 1469598103934665603ULL;
+    auto mixstr = [&h](const std::string& s) { for (char c : s) h = nc_mmap_mix(h, (uint64_t)(unsigned char)c); };
+    mixstr(m.gguf_up_exps);
+    mixstr(m.gguf_down_exps);
+    h = nc_mmap_mix(h, (uint64_t)m.slices.size());
+    h = nc_mmap_mix(h, m.eb.total());
+    h = nc_mmap_mix(h, (uint64_t)slots);
+    h = nc_mmap_mix(h, (uint64_t)peer_slots);
+    h = nc_mmap_mix(h, promote_on ? 1 : 0);
+    h = nc_mmap_mix(h, elastic_on ? 1 : 0);
+    if (hot_counts) for (int e = 0; e < num_experts; ++e) h = nc_mmap_mix(h, hot_counts[e]);
+    for (const auto& sp : src.shard_paths()) {
+        mixstr(sp);
+        struct stat st;
+        if (::stat(sp.c_str(), &st) == 0) { h = nc_mmap_mix(h, (uint64_t)st.st_size); h = nc_mmap_mix(h, (uint64_t)st.st_mtime); }
+        else h = nc_mmap_mix(h, ~0ULL);
+    }
+    return h;
+}
+
+static std::string nc_mmap_cache_path(const std::string& model_dir, const MoeLayerWeights& m) {
+    std::string name = m.gguf_up_exps.empty() ? std::string("experts") : m.gguf_up_exps;
+    for (char& c : name) if (!std::isalnum((unsigned char)c) && c != '.' && c != '_' && c != '-') c = '_';
+    return (std::filesystem::path(model_dir) / "nc-mmap-cache" / (name + ".bin")).string();
+}
+
+// Attach an existing valid cache file. Returns false (leaving m untouched) when absent/stale/corrupt.
+static bool nc_mmap_try_attach(const std::string& path, uint64_t fp, size_t want_bytes, MoeLayerWeights& m) {
+    int fd = ::open(path.c_str(), O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return false;
+    struct stat st;
+    if (::fstat(fd, &st) != 0 || st.st_size < (off_t)(NC_MMAP_HDR_BYTES + want_bytes)) { ::close(fd); return false; }
+    NcMmapHeader h;
+    if (::pread(fd, &h, sizeof(h), 0) != (ssize_t)sizeof(h)) { ::close(fd); return false; }
+    if (h.magic != NC_MMAP_MAGIC || h.ver != NC_MMAP_VER || h.fp != fp || h.bytes != want_bytes) { ::close(fd); return false; }
+    void* base = ::mmap(nullptr, NC_MMAP_HDR_BYTES + want_bytes, PROT_READ, MAP_PRIVATE, fd, 0);
+    ::close(fd); // the mapping keeps its own reference to the file
+    if (base == MAP_FAILED) return false;
+    m.mmap_raw   = (uint8_t*)base;
+    m.mmap_bytes = want_bytes;
+    return true;
+}
+
+// Persist the arena image: data first, header last (commit marker), atomic rename.
+static bool nc_mmap_persist(const std::string& path, uint64_t fp, size_t bytes, const uint8_t* data, std::string& err) {
+    std::error_code ec;
+    std::filesystem::create_directories(std::filesystem::path(path).parent_path(), ec);
+    if (ec) { err = ec.message(); return false; }
+    const std::string tmp = path + ".tmp." + std::to_string((long)::getpid());
+    int fd = ::open(tmp.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+    if (fd < 0) { err = std::string("open ") + tmp + ": " + std::strerror(errno); return false; }
+    size_t off = 0;
+    while (off < bytes) {
+        ssize_t w = ::pwrite(fd, data + off, bytes - off, (off_t)(NC_MMAP_HDR_BYTES + off));
+        if (w <= 0) { err = std::string("pwrite data: ") + std::strerror(errno); ::close(fd); ::unlink(tmp.c_str()); return false; }
+        off += (size_t)w;
+    }
+    if (::fsync(fd) != 0) { err = std::string("fsync data: ") + std::strerror(errno); ::close(fd); ::unlink(tmp.c_str()); return false; }
+    NcMmapHeader h{NC_MMAP_MAGIC, fp, bytes, NC_MMAP_VER, 0};
+    if (::pwrite(fd, &h, sizeof(h), 0) != (ssize_t)sizeof(h)) { err = "pwrite header"; ::close(fd); ::unlink(tmp.c_str()); return false; }
+    if (::fsync(fd) != 0) { err = "fsync header"; ::close(fd); ::unlink(tmp.c_str()); return false; }
+    ::close(fd);
+    if (::rename(tmp.c_str(), path.c_str()) != 0) { err = std::string("rename: ") + std::strerror(errno); ::unlink(tmp.c_str()); return false; }
+    int dfd = ::open(std::filesystem::path(path).parent_path().c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (dfd >= 0) { ::fsync(dfd); ::close(dfd); }
+    return true;
+}
+
+static void nc_mmap_release(MoeLayerWeights& m) {
+    if (m.mmap_raw) { ::munmap(m.mmap_raw, NC_MMAP_HDR_BYTES + m.mmap_bytes); m.mmap_raw = nullptr; m.mmap_bytes = 0; }
+}
 
 struct BlockWeights {
     int gpu_slot = 0;
@@ -635,6 +741,9 @@ struct NcEngine::Impl {
     bool is_gguf = false;
     bool has_mtp_gguf = false;
     std::string mtp_gguf_bpref;
+    // --mmap-experts: set in load(); the GGUF expert loader reads these (it has no opts reference).
+    bool mmap_experts_on = false;
+    std::string mmap_model_dir;
     ExpertBytes eb;
     size_t max_eb_total = 0;
     std::vector<GpuCtx> gpus;
@@ -1348,6 +1457,9 @@ struct NcEngine::Impl {
                                  int slots, int promote_thresh, std::string& err,
                                  PeerCtx* peer_p = nullptr, int peer_slots = 0,
                                  const uint64_t* hot_counts = nullptr) {
+        if (mmap_experts_on) {
+            std::fprintf(stderr, "[nc] mmap-experts: not supported for the safetensors expert loader; using anonymous host arena\n");
+        }
         const int E = cfg.num_experts;
         const int L = cfg.expert_latent_dim;
         const int I = cfg.expert_hidden_dim;
@@ -1960,6 +2072,27 @@ struct NcEngine::Impl {
             cur_off = (cur_off + m.eb.total() + 63u) & ~size_t(63);
         }
         m.host_arena_bytes = cur_off;
+
+        // --mmap-experts (Design B): file-backed cold tier. Meaningful only when a host arena exists
+        // (promote > 0 and cap < 100%). Cache hit: attach MAP_PRIVATE PROT_READ and skip the fill.
+        // Cache miss: fill the anonymous arena, persist it (data first, header last), re-attach, and
+        // free the anonymous copy. Any failure falls back to the anonymous arena (safe).
+        const bool mmap_wanted = mmap_experts_on && (promote_thresh > 0) && !skip_host_for_vram && (cur_off > 0);
+        bool mmap_attached = false;
+        std::string mmap_path;
+        uint64_t mmap_fp = 0;
+        if (mmap_wanted) {
+            mmap_path = nc_mmap_cache_path(mmap_model_dir, m);
+            mmap_fp = nc_mmap_fingerprint(m, m.vram_slots, m.peer_vram_slots, promote_thresh > 0,
+                                          g.elastic_exp_vmm.chunks() > 0, hot_counts, E,
+                                          m.gguf_src ? *m.gguf_src : gguf);
+            mmap_attached = nc_mmap_try_attach(mmap_path, mmap_fp, cur_off, m);
+            if (mmap_attached) {
+                std::fprintf(stderr, "[nc] mmap-experts: attached %s (%.2f GiB, cold tier file-backed)\n",
+                             mmap_path.c_str(), (double)cur_off / (1024.0 * 1024.0 * 1024.0));
+            }
+        }
+        if (!mmap_attached) {
         if (cur_off > 0) m.host_arena.reset(new uint8_t[cur_off]);
 
         const int n_thr = std::min(16, nc_usable_cpu_count());   // the affinity mask, not every online CPU
@@ -1981,6 +2114,22 @@ struct NcEngine::Impl {
             for (auto& th : threads) th.join();
             for (const auto& te : terrs) if (!te.empty()) { err = te; return false; }
         }
+
+        if (mmap_wanted && !mmap_attached && cur_off > 0) {
+            std::string perr;
+            if (nc_mmap_persist(mmap_path, mmap_fp, cur_off, m.host_arena.get(), perr)) {
+                if (nc_mmap_try_attach(mmap_path, mmap_fp, cur_off, m)) {
+                    m.host_arena.reset();   // anonymous copy no longer needed; pages are file-backed now
+                    std::fprintf(stderr, "[nc] mmap-experts: persisted+attached %s (%.2f GiB)\n",
+                                 mmap_path.c_str(), (double)cur_off / (1024.0 * 1024.0 * 1024.0));
+                } else {
+                    std::fprintf(stderr, "[nc] mmap-experts: WARNING re-attach failed for %s; keeping anonymous arena\n", mmap_path.c_str());
+                }
+            } else {
+                std::fprintf(stderr, "[nc] mmap-experts: WARNING persist failed for %s (%s); keeping anonymous arena\n", mmap_path.c_str(), perr.c_str());
+            }
+        }
+        } // !mmap_attached
 
         if (m.vram_slots > 0) {
             cudaSetDevice(g.dev_id);
@@ -3101,6 +3250,8 @@ void NcEngine::unload() {
     if (impl_->peer.active()) impl_->peer.free_all(impl_->gpus.empty() ? 0 : impl_->gpus[0].dev_id);
     for (auto& g : impl_->gpus) g.free_all();
     impl_->gpus.clear();
+    for (auto& bw : impl_->blocks) nc_mmap_release(bw.moe);
+    nc_mmap_release(impl_->mtp.moe);
     impl_->blocks.clear();
     impl_->gdp_states.clear();
     impl_->dsa_caches.clear();
@@ -3182,6 +3333,8 @@ NcHostLink nc_probe_host_link(int dev) {
 bool NcEngine::load(const NcEngineOpts& opts, std::string& err) {
     unload();
     opts_ = opts;
+    impl_->mmap_experts_on = opts.mmap_experts;
+    impl_->mmap_model_dir  = opts.model_dir;
     {
         const char* eg = std::getenv("STRATA_NC_CUDA_GRAPH");   // used only when --cuda-graph is not given
         impl_->seg_graphs_on = opts.cuda_graph >= 0 ? opts.cuda_graph != 0 : (eg != nullptr && std::atoi(eg) != 0);

@@ -45,6 +45,7 @@ struct NcEngineOpts {
     int lookup_min_match = 0;           // --lookup N: suffix-lookup min match (0 = off, 3 = recommended)
     int lookup_max_t = 5;               // --lookup-max-t N: max suffix-lookup draft tokens (1..5)
     bool elastic = false;               // --elastic: CUDA VMM dynamic KV <-> experts borrowing
+    bool mmap_experts = false;          // --mmap-experts: persist built host expert arena to a derived file and re-attach MAP_PRIVATE PROT_READ (file-backed cold tier; kernel can evict pages -> less anonymous RAM)
     int kv_init_tokens = 4096;          // --kv-init: initial mapped KV tokens when elastic=true
     NcKvType kv_type = NcKvType::BF16;  // --kv: DSA K/V cache format (bf16 | q8_0 | q4_0)
     std::string mmproj_path;            // --mmproj PATH: optional GGUF Pixtral vision projector
