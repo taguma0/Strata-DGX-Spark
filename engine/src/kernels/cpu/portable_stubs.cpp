@@ -82,6 +82,17 @@ void iq256_gu_rows(int, const uint8_t*, size_t, size_t, int, const void* const*,
 void iq256_rows(int, const uint8_t*, size_t, int, const void* const*, int, float* const*, int, int) {
     x86_only("the AVX-2 i-quant kernel");
 }
+// 0.2.37: the DeepSeek-V4.1 CPU lane's multi-token rows (iq_avx2.cpp's iq256x_*; upstream's own
+// portable.cpp stubs the same pair). The probe says no; native_expert.cpp only calls the rows behind
+// cpu_avx2_ok()/iq256x_supported(), false on Arm64, so the stopping stubs below are never reached -
+// they only answer the link.
+bool iq256x_supported(int) noexcept { return false; }
+void iq256x_gu_rows(int, const uint8_t*, size_t, size_t, int, const void* const*, int, float* const*, int, int) {
+    x86_only("the DeepSeek-V4.1 CPU lane gate/up rows");
+}
+void iq256x_rows(int, const uint8_t*, size_t, int, const void* const*, int, float* const*, int, int) {
+    x86_only("the DeepSeek-V4.1 CPU lane rows");
+}
 // iq4nl256_down_rows has a real Arm64 implementation on this CPU: iq4nl_neon.cpp (the SDOT
 // multi-token kernel), gated at run time by cpu_neon_dot_ok() below; no stub here.
 bool kq256_supported(int) noexcept { return false; }
