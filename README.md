@@ -16,6 +16,31 @@ Upstream runs on the Spark too: the official path is the Terminal with a ready-m
 ### How fast is it?
 
 Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
+and GPU), engine 0.1.89, model Qwen4-35B-A3B UD-Q4_K_XL (the run configuration as installed, measured over a
+suite-started serve, `--expert-cache 8192 --kv int8 --spec 2 --batch 2`, dflash2 drafting; thinking off for the
+suite), context 262,144 tokens, 3 runs per test, medians with ranges:
+
+| Test | Median | Range |
+| ---: | ---: | ---: |
+| Writing answers (chat) | **81.7 tokens/s** | 75.9-138.4 |
+| Chat first token | **0.34 s** | 0.32-0.38 s |
+| Reads a 4K prompt | **2,701 tokens/s** | 2,452-2,732 |
+| First token after a 4K prompt | **1.51 s** | 1.49-1.66 s |
+| Reads a 16K prompt | **3,002 tokens/s** | 2,888-3,018 |
+| First token after a 16K prompt | **5.38 s** | 5.35-5.59 s |
+| Agent session answers | **89.9 tokens/s** | 76.4-102.1 |
+| Agent conversation-cache hit | **69.8%** | 5 tokens re-read per session |
+
+- Chat decode is **+6%** over the 2026-12-17 run of the same configuration on engine 0.1.83 (median 76.8 -> 81.7
+  tokens/s); the chat first token and the agent cache behaviour are unchanged.
+- The agent conversation cache re-reads about 5 tokens per session: 69.8% of the earlier turns are reused.
+- Full record with setup and caveats:
+  [docs/bench-results/2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl](docs/bench-results/2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl/README.md).
+
+<details>
+<summary>Earlier figures (engine 0.1.77, model Qwen3.8 Flash Next UD IQ3_XXS abliterated, measured 2026-12-12) - kept as history</summary>
+
+Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
 and GPU), engine 0.1.77, model Qwen3.8 Flash Next UD IQ3_XXS abliterated (the run configuration as installed,
 measured over a suite-started serve, `--prefill auto:32768 --expert-cache 20480`), context 262,144 tokens,
 3 runs per test, medians with ranges:
@@ -36,6 +61,8 @@ measured over a suite-started serve, `--prefill auto:32768 --expert-cache 20480`
 - The first token after a fresh 16K prompt is **7.3 s** - 7.5 s on the base build (0.1.69), down from 12.4 s (0.1.62).
 - Full record with setup and caveats:
   [docs/bench-results/2026-12-12-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](docs/bench-results/2026-12-12-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/README.md).
+
+</details>
 
 <details>
 <summary>Earlier figures (engine 0.1.69, model Qwen3.8 Flash Next UD IQ3_XXS, measured 2026-11-26) - kept as history</summary>
@@ -248,7 +275,7 @@ Starts on an 8 GiB graphics card with RAM or SSD overflow, and runs faster with 
 | **Strata Balanced** | 22.64 GB | 24 GiB graphics card |
 | **Strata Ultra** | 28.08 GB | 32 GiB graphics card |
 
-**Unsloth:** UD-Q4_K_XL, UD-IQ4_XS, UD-IQ3_XXS.
+**Unsloth:** UD-Q4_K_XL (the DGX Spark build measured above), UD-IQ4_XS, UD-IQ3_XXS.
 
 Every pack starts on a 6 GiB graphics card or a Mac with 16 GiB, and runs faster with more memory.
 
