@@ -4,7 +4,7 @@ Raw results and short reports from measurement runs, one folder per run, named b
 the Strata version, hardware and method of its own day, and none is a statement about a later release. Current numbers are in the
 [docs](../README.md) and the [README](../../README.md); how to measure is in [BENCHMARK_PROTOCOL.md](../BENCHMARK_PROTOCOL.md).
 
-This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 214 folders and 3 loose files, 2675 files in all.
+This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 216 folders and 3 loose files, 2680 files in all.
 
 
 ## 2026-09
@@ -231,6 +231,8 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-2](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-2/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-3](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-3/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-16-rdna23-rx-6900-xt](2026-12-16-rdna23-rx-6900-xt/) | STRATA_RDNA23=1 on two RX 6900 XT (gfx1030), 2026-12-16 | 2 |
+| [2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl](2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl/) | Community benchmark on NVIDIA GB10 | 3 |
 
 ## undated
 
