@@ -49,8 +49,8 @@ echo "wrote terminal/engine/strata-stdbuf"
 # absolute path in "exe" plus arch "qwen4exp_q4_lite"; see terminal/strata-sc117-*.json.
 # Incremental by design: the cmake cache in engine/build-q4gguf survives; do NOT wipe it here.
 #
-# Default shapes: inkling2 q4lite q4gguf nemochonk-gguf glimmer. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
-for shape in ${*:-inkling2 q4lite q4gguf nemochonk-gguf glimmer}; do
+# Default shapes: inkling2 q4lite q4gguf nemochonk-gguf nemochonk-ncx glimmer. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
+for shape in ${*:-inkling2 q4lite q4gguf nemochonk-gguf nemochonk-ncx glimmer}; do
   case "$shape" in
     q4lite|q4_lite)
       ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(';'.join(str(a) for a in g.get('archs', [g['arch']])))")
@@ -85,6 +85,26 @@ for shape in ${*:-inkling2 q4lite q4gguf nemochonk-gguf glimmer}; do
       rm -f terminal/engine/strata-nemochonk-gguf
       cp -p engine/build-nemochonk-gguf/strata-nemochonk terminal/engine/strata-nemochonk-gguf
       terminal/engine/strata-nemochonk-gguf --version
+      ;;
+    nemochonk-ncx|ncx)
+      # ncx unified runtime (engine/src/nemochonk/ncx/, CMake target `ncx`): the .strata v3.1 pack
+      # runtime that loads the official NemoChonk GSQ-RCO GGUF (IQ2_XXS etc.) and takes --dmtp5/--vision
+      # (the PR #10138 strata-nemochonk-gguf lane above does NOT). It is the program the signed-feed
+      # component `strata-nemochonk` ships (0.1.94: BUILD.json archs 121a, cmake_dialect pr, toolkit
+      # cuda13); build it locally so a run config can point "exe" at terminal/engine/strata-nemochonk
+      # instead of the component store. GB10 needs 121a (family-specific "a" target, as
+      # engine/spark/build_engine.sh SHAPE=nemochonk and tools/packaging/nemochonk/build.py
+      # CUDA_ARCHS["spark"]), while gpu_info() reports '121', so append 'a' (same as the glimmer lane).
+      # -j 8: GB10 UMA is shared; parallel compile competes with resident models.
+      # Incremental by design: the cmake cache in engine/build-nemochonk-ncx survives.
+      ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(g.get('archs', [g['arch']])[0])")
+      if [ "$ARCH" = "121" ]; then ARCH=121a; fi
+      cmake -S engine/src/nemochonk -B engine/build-nemochonk-ncx -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CUDA_ARCHITECTURES=$ARCH"
+      cmake --build engine/build-nemochonk-ncx --target ncx -j 8
+      rm -f terminal/engine/strata-nemochonk
+      cp -p engine/build-nemochonk-ncx/ncx terminal/engine/strata-nemochonk
+      terminal/engine/strata-nemochonk --version
       ;;
     glimmer)
       # strata-glimmer: Meta Muse-Glimmer 1.5 30B engine (engine/src/glimmer, CUDA + AVX2/AVX-512).
