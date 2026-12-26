@@ -52899,6 +52899,12 @@
    ],
    "reads": [
     {
+     "file": "engine/src/nemochonk/pack/metal/nc_engine.mm",
+     "line": 331,
+     "backend": "metal",
+     "fn": "getenv"
+    },
+    {
      "file": "engine/metal/src/mtl_rt.mm",
      "line": 138,
      "backend": "metal",
@@ -52917,8 +52923,8 @@
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
    "since": "v0.2.16",
-   "last_commit": "6241e7ddf1",
-   "last_date": "2026-12-01",
+   "last_commit": "16b9456da0",
+   "last_date": "2026-12-25",
    "status": "default",
    "owner": "metal/engine",
    "note": "The GPU keep-alive's interval in milliseconds (default 250; 0 turns the keep-alive off). While idle, a tiny GPU job every interval keeps the engine's GPU memory in place, so the first request after a pause does not wait (#6078). Read by metal/src/mtl_rt.mm.",
@@ -52931,6 +52937,12 @@
     "metal"
    ],
    "reads": [
+    {
+     "file": "engine/src/nemochonk/pack/metal/nc_engine.mm",
+     "line": 334,
+     "backend": "metal",
+     "fn": "getenv"
+    },
     {
      "file": "engine/metal/src/mtl_rt.mm",
      "line": 141,
@@ -52950,8 +52962,8 @@
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
    "since": "v0.2.16",
-   "last_commit": "4058aa782b",
-   "last_date": "2026-11-17",
+   "last_commit": "16b9456da0",
+   "last_date": "2026-12-25",
    "status": "default",
    "owner": "metal/engine",
    "note": "How long the GPU keep-alive runs after the last request, in seconds (default 120). After that the GPU memory is given back; it also pauses while macOS reports memory pressure (#6078). Read by metal/src/mtl_rt.mm.",
@@ -105018,7 +105030,7 @@
    "reads": [
     {
      "file": "engine/src/nemochonk/ncx/ncx_main.cu",
-     "line": 2168,
+     "line": 2294,
      "backend": "hip",
      "fn": "getenv"
     },
