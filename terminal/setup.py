@@ -10742,10 +10742,10 @@ def build_shape_engine(shape: str, gpu: dict, hip: bool, cuda_tk=None, yes: bool
     out_dir = home() / f"engine-{shape}"
     out_dir.mkdir(parents=True, exist_ok=True)
     build_dir = src / f"build-{shape}"
-    cmake = shutil.which("cmake")
-    if not cmake:
-        fail("cmake is required to compile with --build", "install cmake and ninja, or run without --build to download a prebuilt engine")
-    ninja = shutil.which("ninja")
+    # fork (GB10): resolve cmake/ninja through ensure_build_tools (find_tool: venv bin first, pip-installed when
+    # missing) instead of a bare which() - terminal/.venv/bin is not on PATH under ./setup.sh, and gx10 has no
+    # system cmake, so the shape-engine --build died at this check while build_engine (same venv tools) succeeded.
+    cmake, ninja = ensure_build_tools()
     cfg_cmd = [cmake, "-S", str(src), "-B", str(build_dir), "-DCMAKE_BUILD_TYPE=Release"]
     if ninja:
         cfg_cmd += ["-G", "Ninja"]
