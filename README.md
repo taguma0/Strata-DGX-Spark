@@ -16,6 +16,31 @@ Upstream runs on the Spark too: the official path is the Terminal with a ready-m
 ### How fast is it?
 
 Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
+and GPU), engine 0.1.96, model Swift Qwen4-35B-A3B GSQ-RCO Q4_K_S (the run configuration as installed, measured
+over a suite-started serve, `--expert-cache 8192 --kv int8 --vision --batch 2 --ple-io direct`, MTP spec5 drafting;
+thinking off for the suite), context 262,144 tokens, 3 runs per test, medians with ranges:
+
+| Test | Median | Range |
+| ---: | ---: | ---: |
+| Writing answers (chat) | **92.6 tokens/s** | 81.8-137.1 |
+| Chat first token | **0.31 s** | 0.28-0.34 s |
+| Reads a 4K prompt | **3,020 tokens/s** | 2,736-3,023 |
+| First token after a 4K prompt | **1.36 s** | 1.35-1.49 s |
+| Reads a 16K prompt | **3,402 tokens/s** | 3,262-3,427 |
+| First token after a 16K prompt | **4.75 s** | 4.72-4.96 s |
+| Agent session answers | **103.1 tokens/s** | 85.8-114.0 |
+| Agent conversation-cache hit | **69.8%** | 5 tokens re-read per session |
+
+- Chat decode is **+13%** over the 2026-12-22 run of the UD-Q4_K_XL build on engine 0.1.89 (median 81.7 -> 92.6
+  tokens/s); prompt reading and the agent cache behaviour are unchanged.
+- The agent conversation cache re-reads about 5 tokens per session: 69.8% of the earlier turns are reused.
+- Full record with setup and caveats:
+  [docs/bench-results/2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
+
+<details>
+<summary>Earlier figures (engine 0.1.89, model Qwen4-35B-A3B UD-Q4_K_XL, measured 2026-12-22) - kept as history</summary>
+
+Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
 and GPU), engine 0.1.89, model Qwen4-35B-A3B UD-Q4_K_XL (the run configuration as installed, measured over a
 suite-started serve, `--expert-cache 8192 --kv int8 --spec 2 --batch 2`, dflash2 drafting; thinking off for the
 suite), context 262,144 tokens, 3 runs per test, medians with ranges:
@@ -36,6 +61,9 @@ suite), context 262,144 tokens, 3 runs per test, medians with ranges:
 - The agent conversation cache re-reads about 5 tokens per session: 69.8% of the earlier turns are reused.
 - Full record with setup and caveats:
   [docs/bench-results/2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl](docs/bench-results/2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl/README.md).
+
+</details>
+
 
 <details>
 <summary>Earlier figures (engine 0.1.77, model Qwen3.8 Flash Next UD IQ3_XXS abliterated, measured 2026-12-12) - kept as history</summary>
