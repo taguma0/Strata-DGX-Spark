@@ -29,7 +29,7 @@ over a suite-started serve, `--expert-cache 8192 --pool-workers 10 --kv int8 --v
 | First token after a 4K prompt | **1.33 s** | 1.31-1.41 s |
 | Reads a 16K prompt | **3,636 tokens/s** | 3,516-3,680 |
 | First token after a 16K prompt | **4.45 s** | 4.39-4.60 s |
-| Agent session answers | **179.1 tokens/s** | 90.3-195.4 |
+| Agent session answers (follow-up turns) | **179.1 tokens/s** | 90.3-195.4 |
 | Agent conversation-cache hit | **70.7%** | 5 tokens re-read per session |
 
 - Chat decode is unchanged from the 2026-12-29 run on engine 0.1.96 (92.6 -> 91.6 tokens/s, inside the
@@ -38,6 +38,9 @@ over a suite-started serve, `--expert-cache 8192 --pool-workers 10 --kv int8 --v
   of MTP and enables `--mmap-experts` - both changed relative to the earlier run, so the gain is not
   attributable to either alone.
 - The agent conversation cache re-reads about 5 tokens per session: 70.7% of the earlier turns are reused.
+- The agent decode median covers the follow-up turns only (the conversation cache is warm from turn 2 on);
+  each session's cold first turn decodes at ~95.5 tokens/s. Including it, the median is 175.9 tokens/s
+  (87.9-195.4 over all 18 requests).
 - Full record with setup and caveats:
   [docs/bench-results/2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
 
@@ -57,7 +60,7 @@ thinking off for the suite), context 262,144 tokens, 3 runs per test, medians wi
 | First token after a 4K prompt | **1.36 s** | 1.35-1.49 s |
 | Reads a 16K prompt | **3,402 tokens/s** | 3,262-3,427 |
 | First token after a 16K prompt | **4.75 s** | 4.72-4.96 s |
-| Agent session answers | **103.1 tokens/s** | 85.8-114.0 |
+| Agent session answers (follow-up turns) | **103.1 tokens/s** | 85.8-114.0 |
 | Agent conversation-cache hit | **69.8%** | 5 tokens re-read per session |
 
 - Chat decode is **+13%** over the 2026-12-22 run of the UD-Q4_K_XL build on engine 0.1.89 (median 81.7 -> 92.6
@@ -84,7 +87,7 @@ drafting; thinking off for the suite), context 262,144 tokens, 3 runs per test, 
 | First token after a 4K prompt | **1.30 s** | 1.30-1.45 s |
 | Reads a 16K prompt | **3,634 tokens/s** | 3,489-3,639 |
 | First token after a 16K prompt | **4.45 s** | 4.44-4.63 s |
-| Agent session answers | **137.0 tokens/s** | 79.8-195.7 |
+| Agent session answers (follow-up turns) | **137.0 tokens/s** | 79.8-195.7 |
 | Agent conversation-cache hit | **70.7%** | 5 tokens re-read per session |
 
 - Chat decode is in line with the 2026-12-22 run of the same base build on engine 0.1.89 (median 84.1 -> 82.8
