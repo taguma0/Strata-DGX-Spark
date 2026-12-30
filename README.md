@@ -38,6 +38,36 @@ thinking off for the suite), context 262,144 tokens, 3 runs per test, medians wi
   [docs/bench-results/2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
 
 <details>
+<summary>Earlier figures (engine 0.1.98, model Qwen4-35B-A3B GSQ-RCO Q4_K_S, measured 2026-12-30) - kept as history</summary>
+
+Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
+and GPU), engine 0.1.98, model Qwen4-35B-A3B GSQ-RCO Q4_K_S (the run configuration as installed, measured over a
+suite-started serve, `--expert-cache 8192 --kv int8 --vision --batch 2 --ple-io direct --mmap-experts`, MTP spec5
+drafting; thinking off for the suite), context 262,144 tokens, 3 runs per test, medians with ranges:
+
+| Test | Median | Range |
+| ---: | ---: | ---: |
+| Writing answers (chat) | **82.8 tokens/s** | 76.7-119.7 |
+| Chat first token | **0.30 s** | 0.26-0.34 s |
+| Reads a 4K prompt | **3,142 tokens/s** | 2,815-3,150 |
+| First token after a 4K prompt | **1.30 s** | 1.30-1.45 s |
+| Reads a 16K prompt | **3,634 tokens/s** | 3,489-3,639 |
+| First token after a 16K prompt | **4.45 s** | 4.44-4.63 s |
+| Agent session answers | **137.0 tokens/s** | 79.8-195.7 |
+| Agent conversation-cache hit | **70.7%** | 5 tokens re-read per session |
+
+- Chat decode is in line with the 2026-12-22 run of the same base build on engine 0.1.89 (median 84.1 -> 82.8
+  tokens/s, inside the run-to-run spread); prompt reading is up +4% at 4K and +3% at 16K (3,017 -> 3,142 /
+  3,519 -> 3,634 tokens/s).
+- Agent decode is 137.0 tokens/s against 89.3 on the 2026-12-22 run (engine 0.1.89, `--spec 2`); this run drafts
+  with MTP spec5.
+- The agent conversation cache re-reads about 5 tokens per session: 70.7% of the earlier turns are reused.
+- Full record with setup and caveats:
+  [docs/bench-results/2026-12-30-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-30-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
+
+</details>
+
+<details>
 <summary>Earlier figures (engine 0.1.89, model Qwen4-35B-A3B UD-Q4_K_XL, measured 2026-12-22) - kept as history</summary>
 
 Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
