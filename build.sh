@@ -26,14 +26,11 @@ echo "wrote terminal/engine/strata-stdbuf"
 # from engine/, installs to terminal/engine-<shape>/ + BUILD.json). Incremental by design:
 # the cmake cache in engine/build-<shape> survives; do NOT wipe it here.
 #
-# q4lite (Qwen4-35B-A3B, the .strata tiers) is NOT a target of the main build and
-# build_shape_engine does not know the shape: engine/src/q4lite is its own standalone CMake
-# project (geometry defaults to q4_lite, the version rides in from engine/CMakeLists.txt's
-# project(strata VERSION ...)). It compiles clean on GB10 (no ARM64 lane needed as of 0.1.77):
-#   cmake -S engine/src/q4lite -B engine/build-q4lite -DQ4LITE_CUDA_ARCH=<card arch>
-# The exe installs to terminal/engine/strata-q4-lite next to the main engine (the run configs'
-# exe carries that absolute path, so no component/feed pin is involved). rm -f before cp:
-# unlinking a running exe is legal and beats "Text file busy" on a live serve.
+# q4lite (Qwen4-35B-A3B, the .strata tiers) had its own standalone CMake project at
+# engine/src/q4lite, but upstream retired it in v0.2.45 (N9, 153ab922e: 153 legacy engine
+# files removed - CMakeLists.txt and q4_main.cpp are gone), so this fork no longer builds it.
+# The pre-built terminal/engine/strata-q4-lite binary stays for the legacy .strata-tier
+# references in serve code; rebuild it from a pre-0.2.45 tree if ever needed.
 #
 # q4gguf (Qwen4-35B-A3B, the GGUF builds: Unsloth UD-* / ISTA GSQ-RCO-* / SC117, the
 # --pack/--native/--ple-gguf lane of docs/QWEN4_35B.md) is the SAME engine sources as the main
@@ -49,17 +46,9 @@ echo "wrote terminal/engine/strata-stdbuf"
 # absolute path in "exe" plus arch "qwen4exp_q4_lite"; see terminal/strata-sc117-*.json.
 # Incremental by design: the cmake cache in engine/build-q4gguf survives; do NOT wipe it here.
 #
-# Default shapes: inkling2 q4lite q4gguf nemochonk-gguf nemochonk-ncx glimmer. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
-for shape in ${*:-inkling2 q4lite q4gguf nemochonk-gguf nemochonk-ncx glimmer}; do
+# Default shapes: inkling2 q4gguf nemochonk-gguf nemochonk-ncx glimmer. Pick per run:  ./build.sh q4gguf | ./build.sh inkling2 hy4
+for shape in ${*:-inkling2 q4gguf nemochonk-gguf nemochonk-ncx glimmer}; do
   case "$shape" in
-    q4lite|q4_lite)
-      ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(';'.join(str(a) for a in g.get('archs', [g['arch']])))")
-      cmake -S engine/src/q4lite -B engine/build-q4lite -G Ninja -DCMAKE_BUILD_TYPE=Release "-DQ4LITE_CUDA_ARCH=$ARCH"
-      cmake --build engine/build-q4lite --target strata-q4-lite
-      rm -f terminal/engine/strata-q4-lite
-      cp -p engine/build-q4lite/strata-q4-lite terminal/engine/strata-q4-lite
-      terminal/engine/strata-q4-lite --version
-      ;;
     q4gguf|q4-gguf|q4_gguf)
       ARCH=$(cd terminal && .venv/bin/python -c "import setup; g=setup.gpu_info(); print(';'.join(str(a) for a in g.get('archs', [g['arch']])))")
       cmake -S engine -B engine/build-q4gguf -G Ninja -DCMAKE_BUILD_TYPE=Release \
