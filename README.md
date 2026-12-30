@@ -29,7 +29,8 @@ over a suite-started serve, `--expert-cache 8192 --pool-workers 10 --kv int8 --v
 | First token after a 4K prompt | **1.33 s** | 1.31-1.41 s |
 | Reads a 16K prompt | **3,636 tokens/s** | 3,516-3,680 |
 | First token after a 16K prompt | **4.45 s** | 4.39-4.60 s |
-| Agent session answers (follow-up turns) | **179.1 tokens/s** | 90.3-195.4 |
+| Agent session answers, cold first turn (no cache) | **95.5 tokens/s** | 87.9-104.4 |
+| Agent session answers, cached follow-up turns | **179.1 tokens/s** | 90.3-195.4 |
 | Agent conversation-cache hit | **70.7%** | 5 tokens re-read per session |
 
 - Chat decode is unchanged from the 2026-12-29 run on engine 0.1.96 (92.6 -> 91.6 tokens/s, inside the
@@ -38,9 +39,10 @@ over a suite-started serve, `--expert-cache 8192 --pool-workers 10 --kv int8 --v
   of MTP and enables `--mmap-experts` - both changed relative to the earlier run, so the gain is not
   attributable to either alone.
 - The agent conversation cache re-reads about 5 tokens per session: 70.7% of the earlier turns are reused.
-- The agent decode median covers the follow-up turns only (the conversation cache is warm from turn 2 on);
-  each session's cold first turn decodes at ~95.5 tokens/s. Including it, the median is 175.9 tokens/s
-  (87.9-195.4 over all 18 requests).
+- Agent decode by cache state: the cold first turn (nothing cached) decodes at ~95.5 tokens/s at a
+  ~50% draft acceptance rate; cached follow-up turns reach 173-195 tokens/s at ~90% acceptance. The
+  179.1 median above is the follow-up turns only (the suite's convention); including the cold turn it
+  is 175.9 tokens/s (87.9-195.4 over all 18 requests).
 - Full record with setup and caveats:
   [docs/bench-results/2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
 
