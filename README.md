@@ -16,6 +16,35 @@ Upstream runs on the Spark too: the official path is the Terminal with a ready-m
 ### How fast is it?
 
 Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
+and GPU), engine 0.1.98, model Swift Qwen4-35B-A3B GSQ-RCO Q4_K_S (the run configuration as installed, measured
+over a suite-started serve, `--expert-cache 8192 --pool-workers 10 --kv int8 --vision --batch 2 --ple-io direct
+--mmap-experts`, DFlash2 drafter with a spec-5 window; thinking off for the suite), context 262,144 tokens,
+3 runs per test, medians with ranges:
+
+| Test | Median | Range |
+| ---: | ---: | ---: |
+| Writing answers (chat) | **91.6 tokens/s** | 74.8-150.6 |
+| Chat first token | **0.31 s** | 0.27-0.33 s |
+| Reads a 4K prompt | **3,066 tokens/s** | 2,890-3,124 |
+| First token after a 4K prompt | **1.33 s** | 1.31-1.41 s |
+| Reads a 16K prompt | **3,636 tokens/s** | 3,516-3,680 |
+| First token after a 16K prompt | **4.45 s** | 4.39-4.60 s |
+| Agent session answers | **179.1 tokens/s** | 90.3-195.4 |
+| Agent conversation-cache hit | **70.7%** | 5 tokens re-read per session |
+
+- Chat decode is unchanged from the 2026-12-29 run on engine 0.1.96 (92.6 -> 91.6 tokens/s, inside the
+  run-to-run spread); prompt reading is +1% at 4K and +7% at 16K (3,020 -> 3,066 / 3,402 -> 3,636 tokens/s).
+- Agent decode jumps from 103.1 to 179.1 tokens/s (+74%): this run drafts with DFlash2 (spec-5 window) instead
+  of MTP and enables `--mmap-experts` - both changed relative to the earlier run, so the gain is not
+  attributable to either alone.
+- The agent conversation cache re-reads about 5 tokens per session: 70.7% of the earlier turns are reused.
+- Full record with setup and caveats:
+  [docs/bench-results/2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
+
+<details>
+<summary>Earlier figures (engine 0.1.96, model Swift Qwen4-35B-A3B GSQ-RCO Q4_K_S, measured 2026-12-29) - kept as history</summary>
+
+Measured on one ASUS GX10 (a GB10 machine like the DGX Spark; GB10, 20 Arm cores, 121 GiB of memory shared by CPU
 and GPU), engine 0.1.96, model Swift Qwen4-35B-A3B GSQ-RCO Q4_K_S (the run configuration as installed, measured
 over a suite-started serve, `--expert-cache 8192 --kv int8 --vision --batch 2 --ple-io direct`, MTP spec5 drafting;
 thinking off for the suite), context 262,144 tokens, 3 runs per test, medians with ranges:
@@ -36,6 +65,8 @@ thinking off for the suite), context 262,144 tokens, 3 runs per test, medians wi
 - The agent conversation cache re-reads about 5 tokens per session: 69.8% of the earlier turns are reused.
 - Full record with setup and caveats:
   [docs/bench-results/2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](docs/bench-results/2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/README.md).
+
+</details>
 
 <details>
 <summary>Earlier figures (engine 0.1.98, model Qwen4-35B-A3B GSQ-RCO Q4_K_S, measured 2026-12-30) - kept as history</summary>
