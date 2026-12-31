@@ -1,0 +1,43 @@
+{
+   "allowed_hosts": [
+      "*"
+   ],
+   "arch": "nemochonk",
+   "args": [
+      "--model",
+      "/home/taguma/Strata-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Preview-Uncensored-Q4_K_M",
+      "--ctx",
+      "131072",
+      "--kv",
+      "q8_0",
+      "--lookup",
+      "3",
+      "--temp",
+      "1.0",
+      "--top-p",
+      "1.0",
+      "--min-p",
+      "0.005",
+      "--served-model-name",
+      "nemochonk-nano-uncensored-q4",
+      "--mmap-experts",
+      "0"
+   ],
+   "cwd": "/home/taguma/Strata-DGX-Spark/terminal",
+   "exe": "/home/taguma/Strata-DGX-Spark/terminal/engine/strata-nemochonk-gguf",
+   "family": "nemochonk",
+   "gpu": 0,
+   "gpus_asked": true,
+   "idle_unload_s": 900,
+   "lazy_load": true,
+   "lib_dirs": [],
+   "log": "/home/taguma/Strata-DGX-Spark/terminal/strata-nemochonk-nano-uncensored-q4.log",
+   "model_name": "nemochonk-nano-uncensored-q4",
+   "port": 8001,
+   "shape_title": "Mistral 5 Nano NemoChonk-Nano-95B-A7B Uncensored (AtomicChat Q4_K_M GGUF)",
+   "state_epoch": 1,
+   "tokenizer": "/home/taguma/Strata-data/models/nemochonk/tokenizer-serve",
+   "env": {
+      "STRATA_RUN_CONFIG_RO": "1"
+   }
+}

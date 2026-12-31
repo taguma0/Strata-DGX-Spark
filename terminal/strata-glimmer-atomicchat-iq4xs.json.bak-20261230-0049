@@ -1,0 +1,47 @@
+{
+ "exe": "/home/taguma/Strata-DGX-Spark/terminal/engine/strata-glimmer",
+ "args": [
+  "--model",
+  "/home/taguma/Strata-data/models/glimmer-atomicchat-iq4xs/Muse-Glimmer-1.5-30B-Uncensored-IQ4_XS.gguf",
+  "--ctx",
+  "262144",
+  "--parallel",
+  "1",
+  "--kv",
+  "nvfp4",
+  "--draft",
+  "/home/taguma/Strata-data/models/glimmer-atomicchat-iq4xs/dflash.gguf",
+  "--mmproj",
+  "/home/taguma/Strata-data/models/glimmer/mmproj-Muse-Glimmer-1.5-30B-BF16.gguf",
+  "--vision-mode",
+  "gpu",
+  "--draft-k",
+  "8"
+ ],
+ "cwd": "/home/taguma/Strata-DGX-Spark/terminal",
+ "tokenizer": "/home/taguma/Strata-data/packs/glimmer-nvfp4/tokenizer",
+ "model_name": "glimmer-atomicchat-iq4xs",
+ "arch": "muse-glimmer",
+ "log": "/home/taguma/Strata-DGX-Spark/terminal/strata-glimmer-atomicchat-iq4xs.log",
+ "lib_dirs": [],
+ "port": 8001,
+ "drafting": "off",
+ "env": {
+  "STRATA_RUN_CONFIG_RO": "1",
+  "GLIMMER_VISION_GPU_FAST": "1"
+ },
+ "family": "glimmer",
+ "glimmer_vision_device": "gpu",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64
+ },
+ "gpu": 0,
+ "gpus_asked": true,
+ "shape_title": "AtomicChat Muse-Glimmer 1.5 30B Uncensored IQ4_XS",
+ "state_epoch": 1,
+ "idle_unload_s": 900,
+ "lazy_load": true,
+ "reasoning_budget_tokens": 256
+}

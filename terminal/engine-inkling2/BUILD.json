@@ -1,0 +1,7 @@
+{
+  "version": "local",
+  "backend": "cuda",
+  "source": "local",
+  "shape": "inkling2",
+  "entrypoint": "strata-inkling"
+}

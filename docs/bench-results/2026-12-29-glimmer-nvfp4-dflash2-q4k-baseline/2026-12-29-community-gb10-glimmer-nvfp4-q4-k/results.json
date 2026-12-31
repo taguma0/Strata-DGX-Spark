@@ -1,0 +1,595 @@
+{
+ "schema": 1,
+ "tool": "tools/strata_bench.py",
+ "date": "2026-12-29",
+ "params": {
+  "runs": 3,
+  "think": false,
+  "clients": 0,
+  "long": false,
+  "started_server": false,
+  "command": "python tools/strata_bench.py"
+ },
+ "elapsed_s": 0.20504379272460938,
+ "machine": {
+  "gpu": [
+   "NVIDIA GB10"
+  ],
+  "gpu_vram_mib": 124544.0,
+  "gpu_driver": "595.112.07",
+  "gpu_detail": [
+   {
+    "power_limit_w": "[N/A]",
+    "power_draw_w": "12.32",
+    "pcie": "gen1 x1",
+    "pstate": "P0",
+    "temp_c": "49"
+   }
+  ],
+  "cuda": "13.2",
+  "engine_build": null,
+  "cpu": "aarch64",
+  "cpu_cores": 20,
+  "storage": "nvme0n1 ESL01TBTLCZ-27J2-TYN nvme",
+  "cpu_threads": 20,
+  "ram_gib": 121.6,
+  "os": "Linux 7.0.0-1028-nvidia",
+  "python": "3.12.3",
+  "strata_version": "0.1.96",
+  "strata_commit": null,
+  "engine_version": "0.1.94",
+  "model": "glimmer-nvfp4",
+  "quant": "Q4_K",
+  "context": 262144,
+  "parallel_slots": null,
+  "config": {
+   "exe": "component:strata-glimmer",
+   "args": [
+    "--model",
+    "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+    "--ctx",
+    "262144",
+    "--parallel",
+    "1",
+    "--kv",
+    "nvfp4",
+    "--draft",
+    "dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf",
+    "--mmproj",
+    "mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+    "--vision-mode",
+    "gpu"
+   ],
+   "model_name": "glimmer-nvfp4",
+   "arch": "muse-glimmer",
+   "lib_dirs": [],
+   "port": 8081,
+   "drafting": "off",
+   "family": "glimmer",
+   "glimmer_mmproj": "mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+   "glimmer_vision_device": "gpu",
+   "glimmer_draft": "dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+   },
+   "gpu": 0,
+   "gpus_asked": true,
+   "shape_title": "Meta Muse-Glimmer 1.5 30B",
+   "state_epoch": 2,
+   "idle_unload_s": 900,
+   "lazy_load": false,
+   "env": {
+    "STRATA_RUN_CONFIG_RO": "1"
+   }
+  },
+  "launch": "component:strata-glimmer --model Muse-Glimmer-1.5-30B-NVFP4.gguf --ctx 262144 --parallel 1 --kv nvfp4 --draft dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf --mmproj mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf --vision-mode gpu",
+  "engine_info": {
+   "model": "glimmer-nvfp4-incTest",
+   "max_context": 262144,
+   "images": false,
+   "gen": 1,
+   "version": "0.1.94"
+  },
+  "vram_after": {
+   "elastic": false
+  }
+ },
+ "results": {
+  "chat": {
+   "requests": [
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 0,
+     "prompt": 0
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.002,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 0,
+     "prompt": 1
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 0,
+     "prompt": 2
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 1,
+     "prompt": 0
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.0,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 1,
+     "prompt": 1
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 1,
+     "prompt": 2
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 2,
+     "prompt": 0
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 2,
+     "prompt": 1
+    },
+    {
+     "ok": false,
+     "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+     "ttft_s": null,
+     "total_s": 0.001,
+     "prompt_tokens": null,
+     "reused_tokens": null,
+     "read_tokens": null,
+     "generated_tokens": 0,
+     "prompt_tps": null,
+     "prompt_tps_source": null,
+     "decode_tps": null,
+     "decode_tps_source": null,
+     "prompt_ms": null,
+     "decode_ms": null,
+     "drafts_offered": null,
+     "drafts_accepted": null,
+     "run": 2,
+     "prompt": 2
+    }
+   ],
+   "decode_tps": null,
+   "ttft_s": null,
+   "generated_tokens": null,
+   "prompt_tokens": null
+  },
+  "prompts": {
+   "4K": {
+    "target_tokens": 4096,
+    "requests": [
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 0
+     },
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 1
+     },
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 2
+     }
+    ],
+    "prompt_tps": null,
+    "ttft_s": null,
+    "prompt_tokens": null,
+    "reused_tokens": null
+   },
+   "16K": {
+    "target_tokens": 16384,
+    "requests": [
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 0
+     },
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 1
+     },
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 2
+     }
+    ],
+    "prompt_tps": null,
+    "ttft_s": null,
+    "prompt_tokens": null,
+    "reused_tokens": null
+   }
+  },
+  "agent": {
+   "corpus": "generated",
+   "corpus_files": [
+    "generated/part0.txt",
+    "generated/part1.txt",
+    "generated/part2.txt",
+    "generated/part3.txt",
+    "generated/part4.txt"
+   ],
+   "corpus_sha256": "f7c53f0820e5",
+   "sessions": [
+    [
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 0,
+      "turn": 0
+     }
+    ],
+    [
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 1,
+      "turn": 0
+     }
+    ],
+    [
+     {
+      "ok": false,
+      "err": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'",
+      "ttft_s": null,
+      "total_s": 0.001,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 2,
+      "turn": 0
+     }
+    ]
+   ],
+   "hit_pct": null,
+   "reread_tokens": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "new_tokens": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "turn_ttft_s": null,
+   "last_turn_prompt_tokens": null,
+   "turn_decode_tps": null,
+   "first_turn_ttft_s": null
+  },
+  "clients": {},
+  "skipped": {},
+  "failures": [
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "chat",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "4K",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "4K",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "4K",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "16K",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "16K",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "16K",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "agent",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "agent",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   },
+   {
+    "where": "agent",
+    "error": "HTTP 503: b'{\"error\": {\"type\": \"server_error\", \"message\": \"The engine stopped 3 times in 10 minutes, so it is not started again for now (restarting does not help when the same fault repeats). The last thing it sa'"
+   }
+  ]
+ }
+}

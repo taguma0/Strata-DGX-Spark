@@ -1,0 +1,736 @@
+{
+ "schema": 1,
+ "tool": "tools/strata_bench.py",
+ "date": "2026-12-12",
+ "params": {
+  "runs": 3,
+  "think": false,
+  "clients": 0,
+  "long": true,
+  "started_server": false,
+  "command": "python tools/strata_bench.py --long"
+ },
+ "elapsed_s": 64.88119769096375,
+ "machine": {
+  "gpu": [
+   "NVIDIA GB10"
+  ],
+  "gpu_vram_mib": null,
+  "gpu_driver": "595.112.07",
+  "gpu_detail": [
+   {
+    "power_limit_w": "[N/A]",
+    "power_draw_w": "39.15",
+    "pcie": "gen1 x1",
+    "pstate": "P0",
+    "temp_c": "73"
+   }
+  ],
+  "cuda": "13.2",
+  "engine_build": {
+   "version": "0.1.77",
+   "source": "local",
+   "archs": [
+    121
+   ]
+  },
+  "cpu": "aarch64",
+  "cpu_cores": null,
+  "storage": "nvme0n1 ESL01TBTLCZ-27J2-TYN nvme",
+  "cpu_threads": 20,
+  "ram_gib": 121.6,
+  "os": "Linux 7.0.0-1025-nvidia",
+  "python": "3.12.3",
+  "strata_version": "0.1.77",
+  "strata_commit": null,
+  "engine_version": null,
+  "model": "qwen4-35b-a3b-ultra",
+  "quant": "Q8_0",
+  "context": null,
+  "parallel_slots": null,
+  "config": {
+   "allowed_hosts": [
+    "*"
+   ],
+   "arch": "qwen4exp_q4_lite",
+   "args": [
+    "--model",
+    "Qwen4-35B-A3B-Ultra.strata",
+    "--ple-gguf",
+    "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx",
+    "262144",
+    "--kv",
+    "int8",
+    "--vision",
+    "Qwen4-35B-A3B-Vision.strata",
+    "--chunk",
+    "4096"
+   ],
+   "args_written": [],
+   "drafting": "off",
+   "effort": "high",
+   "exe": "strata-q4-lite",
+   "gpu": 0,
+   "gpus_asked": true,
+   "idle_unload_s": 0,
+   "lib_dirs": [
+    "/usr/local/cuda/bin",
+    "/usr/local/cuda/lib64"
+   ],
+   "model_name": "qwen4-35b-a3b-ultra",
+   "port": 8000,
+   "qwen4_mtp": "Qwen4-35B-A3B-MTP.strata",
+   "qwen4_mtp_mode": "auto",
+   "shape_title": "Qwen Qwen4-35B-A3B",
+   "state_epoch": 1,
+   "thinking": "on",
+   "ui_thinking_written": "on",
+   "env": {
+    "STRATA_RUN_CONFIG_RO": "1"
+   }
+  },
+  "launch": "strata-q4-lite --model Qwen4-35B-A3B-Ultra.strata --ple-gguf Qwen4-35B-A3B-PLE-Q8_0.gguf --max-ctx 262144 --kv int8 --vision Qwen4-35B-A3B-Vision.strata --chunk 4096",
+  "engine_info": {},
+  "vram_after": {}
+ },
+ "results": {
+  "chat": {
+   "requests": [
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.172,
+     "total_s": 1.206,
+     "prompt_tokens": 62,
+     "reused_tokens": 0,
+     "read_tokens": 62,
+     "generated_tokens": 100,
+     "prompt_tps": 372.1,
+     "prompt_tps_source": "engine",
+     "decode_tps": 96.8,
+     "decode_tps_source": "engine",
+     "prompt_ms": 166.6,
+     "decode_ms": 1033.1,
+     "drafts_offered": 70,
+     "drafts_accepted": 61,
+     "run": 0,
+     "prompt": 0
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.169,
+     "total_s": 1.375,
+     "prompt_tokens": 54,
+     "reused_tokens": 0,
+     "read_tokens": 54,
+     "generated_tokens": 100,
+     "prompt_tps": 331.1,
+     "prompt_tps_source": "engine",
+     "decode_tps": 82.9,
+     "decode_tps_source": "engine",
+     "prompt_ms": 163.1,
+     "decode_ms": 1205.6,
+     "drafts_offered": 76,
+     "drafts_accepted": 54,
+     "run": 0,
+     "prompt": 1
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.165,
+     "total_s": 1.505,
+     "prompt_tokens": 57,
+     "reused_tokens": 0,
+     "read_tokens": 57,
+     "generated_tokens": 100,
+     "prompt_tps": 360.1,
+     "prompt_tps_source": "engine",
+     "decode_tps": 74.6,
+     "decode_tps_source": "engine",
+     "prompt_ms": 158.3,
+     "decode_ms": 1340.8,
+     "drafts_offered": 78,
+     "drafts_accepted": 51,
+     "run": 0,
+     "prompt": 2
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.172,
+     "total_s": 1.231,
+     "prompt_tokens": 62,
+     "reused_tokens": 0,
+     "read_tokens": 62,
+     "generated_tokens": 100,
+     "prompt_tps": 372.8,
+     "prompt_tps_source": "engine",
+     "decode_tps": 94.4,
+     "decode_tps_source": "engine",
+     "prompt_ms": 166.3,
+     "decode_ms": 1059.0,
+     "drafts_offered": 69,
+     "drafts_accepted": 60,
+     "run": 1,
+     "prompt": 0
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.158,
+     "total_s": 1.473,
+     "prompt_tokens": 54,
+     "reused_tokens": 0,
+     "read_tokens": 54,
+     "generated_tokens": 100,
+     "prompt_tps": 351.6,
+     "prompt_tps_source": "engine",
+     "decode_tps": 76.1,
+     "decode_tps_source": "engine",
+     "prompt_ms": 153.6,
+     "decode_ms": 1314.2,
+     "drafts_offered": 83,
+     "drafts_accepted": 51,
+     "run": 1,
+     "prompt": 1
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 2.704,
+     "total_s": 4.084,
+     "prompt_tokens": 57,
+     "reused_tokens": 0,
+     "read_tokens": 57,
+     "generated_tokens": 100,
+     "prompt_tps": 360.8,
+     "prompt_tps_source": "engine",
+     "decode_tps": 72.5,
+     "decode_tps_source": "engine",
+     "prompt_ms": 158.0,
+     "decode_ms": 1378.5,
+     "drafts_offered": 84,
+     "drafts_accepted": 50,
+     "run": 1,
+     "prompt": 2
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 3.478,
+     "total_s": 4.538,
+     "prompt_tokens": 62,
+     "reused_tokens": 0,
+     "read_tokens": 62,
+     "generated_tokens": 100,
+     "prompt_tps": 370.4,
+     "prompt_tps_source": "engine",
+     "decode_tps": 94.4,
+     "decode_tps_source": "engine",
+     "prompt_ms": 167.4,
+     "decode_ms": 1059.4,
+     "drafts_offered": 70,
+     "drafts_accepted": 60,
+     "run": 2,
+     "prompt": 0
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.158,
+     "total_s": 1.44,
+     "prompt_tokens": 54,
+     "reused_tokens": 0,
+     "read_tokens": 54,
+     "generated_tokens": 100,
+     "prompt_tps": 353.9,
+     "prompt_tps_source": "engine",
+     "decode_tps": 78.1,
+     "decode_tps_source": "engine",
+     "prompt_ms": 152.6,
+     "decode_ms": 1280.8,
+     "drafts_offered": 76,
+     "drafts_accepted": 51,
+     "run": 2,
+     "prompt": 1
+    },
+    {
+     "ok": true,
+     "err": null,
+     "ttft_s": 0.163,
+     "total_s": 1.566,
+     "prompt_tokens": 57,
+     "reused_tokens": 0,
+     "read_tokens": 57,
+     "generated_tokens": 100,
+     "prompt_tps": 361.7,
+     "prompt_tps_source": "engine",
+     "decode_tps": 71.3,
+     "decode_tps_source": "engine",
+     "prompt_ms": 157.6,
+     "decode_ms": 1402.4,
+     "drafts_offered": 81,
+     "drafts_accepted": 49,
+     "run": 2,
+     "prompt": 2
+    }
+   ],
+   "decode_tps": {
+    "median": 78.1,
+    "min": 71.3,
+    "max": 96.8,
+    "n": 9
+   },
+   "ttft_s": {
+    "median": 0.169,
+    "min": 0.158,
+    "max": 3.478,
+    "n": 9
+   },
+   "generated_tokens": {
+    "median": 100,
+    "min": 100,
+    "max": 100,
+    "n": 9
+   },
+   "prompt_tokens": {
+    "median": 57,
+    "min": 54,
+    "max": 62,
+    "n": 9
+   }
+  },
+  "prompts": {
+   "4K": {
+    "target_tokens": 4096,
+    "requests": [
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 2.33,
+      "total_s": 2.777,
+      "prompt_tokens": 4020,
+      "reused_tokens": 0,
+      "read_tokens": 4020,
+      "generated_tokens": 24,
+      "prompt_tps": 1731.2,
+      "prompt_tps_source": "engine",
+      "decode_tps": 53.7,
+      "decode_tps_source": "engine",
+      "prompt_ms": 2322.1,
+      "decode_ms": 446.8,
+      "drafts_offered": 19,
+      "drafts_accepted": 11,
+      "run": 0
+     },
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 2.345,
+      "total_s": 2.763,
+      "prompt_tokens": 4020,
+      "reused_tokens": 0,
+      "read_tokens": 4020,
+      "generated_tokens": 24,
+      "prompt_tps": 1719.6,
+      "prompt_tps_source": "engine",
+      "decode_tps": 57.5,
+      "decode_tps_source": "engine",
+      "prompt_ms": 2337.8,
+      "decode_ms": 417.4,
+      "drafts_offered": 19,
+      "drafts_accepted": 12,
+      "run": 1
+     },
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 2.333,
+      "total_s": 2.751,
+      "prompt_tokens": 4020,
+      "reused_tokens": 0,
+      "read_tokens": 4020,
+      "generated_tokens": 24,
+      "prompt_tps": 1728.7,
+      "prompt_tps_source": "engine",
+      "decode_tps": 57.4,
+      "decode_tps_source": "engine",
+      "prompt_ms": 2325.4,
+      "decode_ms": 417.9,
+      "drafts_offered": 18,
+      "drafts_accepted": 12,
+      "run": 2
+     }
+    ],
+    "prompt_tps": {
+     "median": 1728.7,
+     "min": 1719.6,
+     "max": 1731.2,
+     "n": 3
+    },
+    "ttft_s": {
+     "median": 2.333,
+     "min": 2.33,
+     "max": 2.345,
+     "n": 3
+    },
+    "prompt_tokens": {
+     "median": 4020,
+     "min": 4020,
+     "max": 4020,
+     "n": 3
+    },
+    "reused_tokens": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    }
+   },
+   "16K": {
+    "target_tokens": 16384,
+    "requests": [
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 9.67,
+      "total_s": 10.058,
+      "prompt_tokens": 16058,
+      "reused_tokens": 0,
+      "read_tokens": 16058,
+      "generated_tokens": 24,
+      "prompt_tps": 1663.3,
+      "prompt_tps_source": "engine",
+      "decode_tps": 61.9,
+      "decode_tps_source": "engine",
+      "prompt_ms": 9654.3,
+      "decode_ms": 388.0,
+      "drafts_offered": 17,
+      "drafts_accepted": 12,
+      "run": 0
+     },
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 9.671,
+      "total_s": 10.078,
+      "prompt_tokens": 16058,
+      "reused_tokens": 0,
+      "read_tokens": 16058,
+      "generated_tokens": 24,
+      "prompt_tps": 1663.1,
+      "prompt_tps_source": "engine",
+      "decode_tps": 59.0,
+      "decode_tps_source": "engine",
+      "prompt_ms": 9655.2,
+      "decode_ms": 406.8,
+      "drafts_offered": 18,
+      "drafts_accepted": 11,
+      "run": 1
+     },
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 9.678,
+      "total_s": 10.067,
+      "prompt_tokens": 16058,
+      "reused_tokens": 0,
+      "read_tokens": 16058,
+      "generated_tokens": 24,
+      "prompt_tps": 1663.0,
+      "prompt_tps_source": "engine",
+      "decode_tps": 61.7,
+      "decode_tps_source": "engine",
+      "prompt_ms": 9656.3,
+      "decode_ms": 388.7,
+      "drafts_offered": 18,
+      "drafts_accepted": 12,
+      "run": 2
+     }
+    ],
+    "prompt_tps": {
+     "median": 1663.1,
+     "min": 1663.0,
+     "max": 1663.3,
+     "n": 3
+    },
+    "ttft_s": {
+     "median": 9.671,
+     "min": 9.67,
+     "max": 9.678,
+     "n": 3
+    },
+    "prompt_tokens": {
+     "median": 16058,
+     "min": 16058,
+     "max": 16058,
+     "n": 3
+    },
+    "reused_tokens": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 3
+    }
+   },
+   "32K": {
+    "target_tokens": 32768,
+    "requests": [
+     {
+      "ok": false,
+      "err": "URLError(ConnectionRefusedError(111, 'Connection refused'))",
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 0
+     },
+     {
+      "ok": false,
+      "err": "URLError(ConnectionRefusedError(111, 'Connection refused'))",
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 1
+     },
+     {
+      "ok": false,
+      "err": "URLError(ConnectionRefusedError(111, 'Connection refused'))",
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 2
+     }
+    ],
+    "prompt_tps": null,
+    "ttft_s": null,
+    "prompt_tokens": null,
+    "reused_tokens": null
+   }
+  },
+  "agent": {
+   "corpus": "repo_docs",
+   "corpus_files": [
+    "README.md",
+    "docs/HOW_IT_WORKS.md",
+    "docs/DETAILS.md",
+    "docs/INSTALL.md",
+    "docs/MODELS.md"
+   ],
+   "corpus_sha256": "f10e92081617",
+   "sessions": [
+    [
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 0.323,
+      "total_s": 0.53,
+      "prompt_tokens": 546,
+      "reused_tokens": 0,
+      "read_tokens": 546,
+      "generated_tokens": 14,
+      "prompt_tps": 1728.9,
+      "prompt_tps_source": "engine",
+      "decode_tps": 67.6,
+      "decode_tps_source": "engine",
+      "prompt_ms": 315.8,
+      "decode_ms": 207.1,
+      "drafts_offered": 10,
+      "drafts_accepted": 8,
+      "run": 0,
+      "turn": 0
+     },
+     {
+      "ok": true,
+      "err": null,
+      "ttft_s": 2.36,
+      "total_s": 3.295,
+      "prompt_tokens": 4206,
+      "reused_tokens": 559,
+      "read_tokens": 3647,
+      "generated_tokens": 64,
+      "prompt_tps": 1552.8,
+      "prompt_tps_source": "engine",
+      "decode_tps": 68.4,
+      "decode_tps_source": "engine",
+      "prompt_ms": 2348.6,
+      "decode_ms": 935.2,
+      "drafts_offered": 49,
+      "drafts_accepted": 32,
+      "run": 0,
+      "turn": 1
+     },
+     {
+      "ok": false,
+      "err": "{'type': 'server_error', 'message': 'this instance is draining; retry against the next instance'}",
+      "ttft_s": 0.97,
+      "total_s": 1.647,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 27,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": 38.4,
+      "decode_tps_source": "client",
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 0,
+      "turn": 2
+     }
+    ],
+    [
+     {
+      "ok": false,
+      "err": "ConnectionResetError(104, 'Connection reset by peer')",
+      "ttft_s": null,
+      "total_s": 0.429,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 1,
+      "turn": 0
+     }
+    ],
+    [
+     {
+      "ok": false,
+      "err": "URLError(ConnectionRefusedError(111, 'Connection refused'))",
+      "ttft_s": null,
+      "total_s": 0.0,
+      "prompt_tokens": null,
+      "reused_tokens": null,
+      "read_tokens": null,
+      "generated_tokens": 0,
+      "prompt_tps": null,
+      "prompt_tps_source": null,
+      "decode_tps": null,
+      "decode_tps_source": null,
+      "prompt_ms": null,
+      "decode_ms": null,
+      "drafts_offered": null,
+      "drafts_accepted": null,
+      "run": 2,
+      "turn": 0
+     }
+    ]
+   ],
+   "hit_pct": {
+    "median": 13.291,
+    "min": 13.291,
+    "max": 13.291,
+    "n": 1
+   },
+   "reread_tokens": {
+    "median": 0,
+    "min": 0,
+    "max": 1,
+    "n": 3
+   },
+   "new_tokens": {
+    "median": 0,
+    "min": 0,
+    "max": 3646,
+    "n": 3
+   },
+   "turn_ttft_s": {
+    "median": 2.36,
+    "min": 2.36,
+    "max": 2.36,
+    "n": 1
+   },
+   "last_turn_prompt_tokens": {
+    "median": 4206,
+    "min": 4206,
+    "max": 4206,
+    "n": 1
+   },
+   "turn_decode_tps": {
+    "median": 68.4,
+    "min": 68.4,
+    "max": 68.4,
+    "n": 1
+   },
+   "first_turn_ttft_s": {
+    "median": 0.323,
+    "min": 0.323,
+    "max": 0.323,
+    "n": 1
+   }
+  },
+  "clients": {},
+  "skipped": {},
+  "failures": [
+   {
+    "where": "agent",
+    "error": "{'type': 'server_error', 'message': 'this instance is draining; retry against the next instance'}"
+   },
+   {
+    "where": "agent",
+    "error": "ConnectionResetError(104, 'Connection reset by peer')"
+   },
+   {
+    "where": "agent",
+    "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   {
+    "where": "32K",
+    "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   {
+    "where": "32K",
+    "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   },
+   {
+    "where": "32K",
+    "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+   }
+  ]
+ }
+}

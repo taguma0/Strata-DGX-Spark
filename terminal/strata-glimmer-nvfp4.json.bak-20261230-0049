@@ -1,0 +1,47 @@
+{
+ "exe": "component:strata-glimmer",
+ "args": [
+  "--model",
+  "/home/taguma/Strata-data/models/glimmer/Muse-Glimmer-1.5-30B-NVFP4.gguf",
+  "--ctx",
+  "262144",
+  "--parallel",
+  "1",
+  "--kv",
+  "nvfp4",
+  "--draft",
+  "/home/taguma/Strata-data/models/glimmer/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf",
+  "--mmproj",
+  "/home/taguma/Strata-data/models/glimmer/mmproj-Muse-Glimmer-1.5-30B-BF16.gguf",
+  "--vision-mode",
+  "gpu",
+  "--draft-k",
+  "8"
+ ],
+ "cwd": "/home/taguma/Strata-DGX-Spark/terminal",
+ "tokenizer": "/home/taguma/Strata-data/packs/glimmer-nvfp4/tokenizer",
+ "model_name": "glimmer-nvfp4",
+ "arch": "muse-glimmer",
+ "log": "/home/taguma/Strata-DGX-Spark/terminal/strata-glimmer-nvfp4.log",
+ "lib_dirs": [],
+ "port": 8000,
+ "drafting": "off",
+ "env": {
+  "STRATA_RUN_CONFIG_RO": "1",
+  "GLIMMER_VISION_GPU_FAST": "1"
+ },
+ "family": "glimmer",
+ "glimmer_vision_device": "gpu",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64
+ },
+ "gpu": 0,
+ "gpus_asked": true,
+ "shape_title": "Meta Muse-Glimmer 1.5 30B",
+ "state_epoch": 2,
+ "idle_unload_s": 900,
+ "lazy_load": true,
+ "reasoning_budget_tokens": 256
+}

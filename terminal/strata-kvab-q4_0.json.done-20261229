@@ -1,0 +1,63 @@
+{
+  "allowed_hosts": [
+    "*"
+  ],
+  "arch": "qwen4exp_q4_lite",
+  "args": [
+    "--pack",
+    "/home/taguma/Strata-data/packs/swift-qwen4-35b-a3b-gsq-rco-q4_k_s",
+    "--native",
+    "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/trunk40.gguf",
+    "--native-dense-gguf",
+    "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/trunk40.gguf",
+    "--ple-gguf",
+    "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/Swift-Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00002-of-00002.gguf",
+    "--expert-profile",
+    "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/expert-profile-40x256.bin",
+    "--mmap-experts",
+    "--expert-cache",
+    "8192",
+    "--prefill",
+    "auto",
+    "--vram-reserve-mib",
+    "512",
+    "--kv",
+    "q4_0",
+    "--vision",
+    "--max-context",
+    "262144",
+    "--batch",
+    "2",
+    "--ple-io",
+    "direct"
+  ],
+  "cwd": "/home/taguma/Strata-DGX-Spark/terminal",
+  "env": {
+    "STRATA_RUN_CONFIG_RO": "1"
+  },
+  "exe": "/home/taguma/Strata-DGX-Spark/terminal/engine/strata-q4-gguf",
+  "gpu": 0,
+  "gpus_asked": true,
+  "idle_unload_s": 900,
+  "lazy_load": false,
+  "lib_dirs": [],
+  "log": "/home/taguma/Strata-DGX-Spark/docs/bench-results/kvab-q4_0/serve.log",
+  "model_name": "swift-qwen4-35b-a3b-gsq-rco-q4_k_s",
+  "port": 8013,
+  "qwen4_mtp": "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/mtp-rt-blk40",
+  "qwen4_mtp_mode": "auto",
+  "qwen4_mtp_spec": 5,
+  "shape_title": "Swift Qwen4-35B-A3B GSQ-RCO Q4_K_S",
+  "state_epoch": 1,
+  "thinking": "on",
+  "tokenizer": "/home/taguma/Strata-data/packs/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/tokenizer",
+  "ui_thinking_written": "on",
+  "vision": {
+    "exe": "/home/taguma/Strata-DGX-Spark/terminal/engine/strata-vision",
+    "gpu": false,
+    "max_tokens": 300,
+    "mmproj": "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/mmproj-Qwen4-35B-A3B-BF16.gguf",
+    "model": "/home/taguma/Strata-data/models/swift-qwen4-35b-a3b-gsq-rco-q4_k_s/trunk40.gguf",
+    "threads": 10
+  }
+}

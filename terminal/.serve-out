@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/taguma/Strata-DGX-Spark/terminal/serve/server.py", line 13080, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/taguma/Strata-DGX-Spark/terminal/serve/server.py", line 11927, in main
+    return _main(argv, lifecycle_event=lifecycle_event, interrupt_exit_code=interrupt_exit_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taguma/Strata-DGX-Spark/terminal/serve/server.py", line 12332, in _main
+    config_bytes = Path(a.config).read_bytes() if a.config else b""
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '.json'
