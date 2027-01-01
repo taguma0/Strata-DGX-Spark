@@ -4,7 +4,7 @@ Raw results and short reports from measurement runs, one folder per run, named b
 the Strata version, hardware and method of its own day, and none is a statement about a later release. Current numbers are in the
 [docs](../README.md) and the [README](../../README.md); how to measure is in [BENCHMARK_PROTOCOL.md](../BENCHMARK_PROTOCOL.md).
 
-This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 293 folders and 3 loose files, 3001 files in all.
+This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 296 folders and 3 loose files, 3010 files in all.
 
 
 ## 2026-09
@@ -301,6 +301,14 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [2026-12-30-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s](2026-12-30-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 3 |
 | [2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 3 |
 | [2026-12-30-community-rx-9070-xt-win-qwen4-35b-a3b-ud-iq4-xs](2026-12-30-community-rx-9070-xt-win-qwen4-35b-a3b-ud-iq4-xs/) | Community benchmark on AMD Radeon RX 9070 XT | 2 |
+
+## 2027-01
+
+| Folder | What | Files |
+| --- | --- | ---: |
+| [2027-01-01-community-gb10-glimmer-nvfp4-q8-0](2027-01-01-community-gb10-glimmer-nvfp4-q8-0/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2027-01-01-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](2027-01-01-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2027-01-01-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-2](2027-01-01-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-2/) | Community benchmark on NVIDIA GB10 | 3 |
 
 ## undated
 
