@@ -262,36 +262,6 @@ One request per row, 128-token answers, greedy decoding:
 
 </details>
 
-### Install
-
-**Plain Strata on a Spark:** the upstream [DGX Spark setup](docs/DGX_SPARK_LINUX.md) covers everything - the Terminal with a ready-made linux-aarch64 engine (`install.sh` + `strata launch`, IQ3_S or NVFP4), a source checkout, and building the engine by hand. Take that path unless you want the delta above.
-
-**This fork (UD-IQ3_XXS + image reading):** the same steps as [Install from a source checkout](docs/DGX_SPARK_LINUX.md#install-from-a-source-checkout), with the clone URL and two flags swapped. The feed's engine does not carry this fork's changes, so setup compiles this fork's engine and the image encoder on your machine the first time.
-
-```
-git clone https://github.com/taguma0/Strata-DGX-Spark.git
-cd Strata-DGX-Spark
-./setup.sh --yes --family unsloth --model UD-IQ3_XXS --vision gpu --no-start
-```
-
-The guide's requirements hold here (CUDA Toolkit 13 - 13.0 through 13.3 measured, `g++`, `git`; if a run stops, rerun the same command - it continues). Budget about **85 GB of free disk** for UD-IQ3_XXS (model, image encoder and draft layer).
-
-### Start it
-
-The same `./setup.sh` command, without `--no-start`: on a finished install it just starts the model.
-
-It fills the GPU expert cache with about 47 GB of experts (the expert files stay memory-mapped, not loaded into RAM): **the machine can be slow for 1-3 minutes** and the first start is the longest. When the terminal prints `ready: http://127.0.0.1:8080/v1`, open **http://127.0.0.1:8080** in a browser for the chat page (pictures can be added there), or check it:
-
-```
-curl http://127.0.0.1:8080/health
-```
-
-The API is OpenAI- and Anthropic-compatible: `http://127.0.0.1:8080/v1` (more in [DETAILS.md](docs/DETAILS.md#using-it)). If port 8080 is taken by another program, start it by hand on another port:
-
-```
-terminal/.venv/bin/python terminal/serve/server.py --engine strata --config terminal/strata-<model>.json --port 8081
-```
-
 ### Keep the model settings read-only (optional)
 
 The chat page's Settings view can change the model settings (the run config `strata-<model>.json`) from the
