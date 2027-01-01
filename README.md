@@ -11,7 +11,7 @@
 
 ## Strata on the NVIDIA DGX Spark (GB10, Arm64)
 
-Upstream runs on the Spark too: the official path is the Terminal with a ready-made linux-aarch64 engine ([DGX Spark setup](docs/DGX_SPARK_LINUX.md), IQ3_S or NVFP4). This fork is the delta on top: the UD-IQ3_XXS build tested **with image reading enabled** (upstream leaves the picture reader untested on the Spark and keeps `--vision no`), two tuned Arm SDOT kernels and the GB10 fixes carried through every upstream release. Tested here: an ASUS GX10, the same chip as the DGX Spark, **Qwen3.8-Flash-Next UD-IQ3_XXS (Unsloth Dynamic v3.1) with images on, a 262,144-token context**. Other sizes should work but were **not tested**.
+Upstream runs on the Spark too: the official path is the Terminal with a ready-made linux-aarch64 engine ([DGX Spark setup](docs/DGX_SPARK_LINUX.md), IQ3_S or NVFP4). This fork is the delta on top: builds tested **with image reading enabled** (upstream leaves the picture reader untested on the Spark and keeps `--vision no`), two tuned Arm SDOT kernels and the GB10 fixes carried through every upstream release. Tested here: an ASUS GX10, the same chip as the DGX Spark, with images on and a 262,144-token context; each record below names its own model and engine. Other models should work but were **not tested**.
 
 ### How fast is it?
 
@@ -274,6 +274,8 @@ STRATA_RUN_CONFIG_RO=1 ./setup.sh --start
 
 The settings card disappears from the page and every save is refused (403). Chat, the API and the model
 itself are untouched, and the file itself is as it was.
+
+The `setup.sh` install and start steps are covered by the [DGX Spark setup](docs/DGX_SPARK_LINUX.md) guide.
 
 ### What is different from the x86-64 build
 
