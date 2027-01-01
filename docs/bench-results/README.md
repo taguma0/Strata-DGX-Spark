@@ -4,7 +4,7 @@ Raw results and short reports from measurement runs, one folder per run, named b
 the Strata version, hardware and method of its own day, and none is a statement about a later release. Current numbers are in the
 [docs](../README.md) and the [README](../../README.md); how to measure is in [BENCHMARK_PROTOCOL.md](../BENCHMARK_PROTOCOL.md).
 
-This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 216 folders and 3 loose files, 2680 files in all.
+This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 293 folders and 3 loose files, 3001 files in all.
 
 
 ## 2026-09
@@ -231,8 +231,76 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-2](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-2/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-3](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-3/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4-c1024](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4-c1024/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4-c2048](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4-c2048/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4-c4096](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-4-c4096/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-5-c4096ple](2026-12-12-community-gb10-qwen4-35b-a3b-ultra-q8-0-5-c4096ple/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-12-16-rdna23-rx-6900-xt](2026-12-16-rdna23-rx-6900-xt/) | STRATA_RDNA23=1 on two RX 6900 XT (gfx1030), 2026-12-16 | 2 |
+| [2026-12-17-community-gb10-qwen4-35b-a3b-ud-q4-k-xl](2026-12-17-community-gb10-qwen4-35b-a3b-ud-q4-k-xl/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-17-community-gb10-qwen4-35b-a3b-ud-q4-k-xl-2](2026-12-17-community-gb10-qwen4-35b-a3b-ud-q4-k-xl-2/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-22-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s](2026-12-22-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 2 |
 | [2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl](2026-12-22-community-gb10-qwen4-35b-a3b-ud-q4-k-xl/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-22-community-moongate-nemochonk](2026-12-22-community-moongate-nemochonk/) | 2026-12-22: NVIDIA RTX 5060 Ti 16 GB (sm_120) — NemoChonk Nano 95B-A7B, Strata ncx bridge, Compact v3.1 pack | 3 |
+| [2026-12-22-community-rx9070xt-qwen4-compact-v3](2026-12-22-community-rx9070xt-qwen4-compact-v3/) | 2026-12-22: AMD Radeon RX 9070 XT 16 GB (gfx1201) — Qwen4-35B-A3B Compact v3 (.strata) on the q4_lite shape, engine 0.1.89 | 8 |
+| [2026-12-23-community-2x-rtx-3060-qwen4-35b-a3b-swift-iq3-s](2026-12-23-community-2x-rtx-3060-qwen4-35b-a3b-swift-iq3-s/) | Community benchmark on NVIDIA GeForce RTX 3060 + NVIDIA GeForce RTX 3060 | 3 |
+| [2026-12-23-community-rtx-5060-ti-rtx-2080-ti](2026-12-23-community-rtx-5060-ti-rtx-2080-ti/) | Community benchmark on RTX 5060 Ti 16 GB + RTX 2080 Ti 11 GB | 9 |
+| [2026-12-23-standard-4x-rtx-2080-ti-nemochonk-custom-13191e2f](2026-12-23-standard-4x-rtx-2080-ti-nemochonk-custom-13191e2f/) | Strata standard benchmark: NVIDIA GeForce RTX 2080 Ti, NVIDIA GeForce RTX 2080 Ti, NVIDIA GeForce RTX 2080 Ti, NVIDIA GeForce RTX 2080 Ti | 8 |
+| [2026-12-23-standard-4x-rtx-2080-ti-nemochonk-stock-bbafe541](2026-12-23-standard-4x-rtx-2080-ti-nemochonk-stock-bbafe541/) | Strata standard benchmark: NVIDIA GeForce RTX 2080 Ti, NVIDIA GeForce RTX 2080 Ti, NVIDIA GeForce RTX 2080 Ti, NVIDIA GeForce RTX 2080 Ti | 8 |
+| [2026-12-23-standard-rtx-2080-ti-30d5f04f](2026-12-23-standard-rtx-2080-ti-30d5f04f/) | Strata standard benchmark: NVIDIA GeForce RTX 2080 Ti | 9 |
+| [2026-12-24-community-titan-rtx-nemochonk-nano-95b-a7b-ultra](2026-12-24-community-titan-rtx-nemochonk-nano-95b-a7b-ultra/) | Community benchmark on NVIDIA TITAN RTX | 3 |
+| [2026-12-25-community-rtx-4060-ti-qwen4-ad-q4-k-m](2026-12-25-community-rtx-4060-ti-qwen4-ad-q4-k-m/) | Community benchmark on NVIDIA GeForce RTX 4060 Ti 16 GB — Qwen4-35B-A3B-Uncensored AD-Q4_K_M, DFlash2 | 4 |
+| [2026-12-26-community-2x-rtx-5060-ti-qwen4-ud-iq4-xs](2026-12-26-community-2x-rtx-5060-ti-qwen4-ud-iq4-xs/) | Community benchmark on 2x RTX 5060 Ti 16 GB — Qwen4-35B-A3B UD-IQ4_XS (Strata 0.2.44 / q4_lite 0.1.94 CUDA) | 27 |
+| [2026-12-26-community-4x-rtx-3060-qwen4-35b-a3b-ud-q6-k](2026-12-26-community-4x-rtx-3060-qwen4-35b-a3b-ud-q6-k/) | Community benchmark on NVIDIA GeForce RTX 3060 + NVIDIA GeForce RTX 3060 + NVIDIA GeForce RTX 3060 + NVIDIA GeForce RTX 3060 | 2 |
+| [2026-12-27-community-2x-rx-6900-xt-nemochonk-nano](2026-12-27-community-2x-rx-6900-xt-nemochonk-nano/) | Community benchmark: NemoChonk Nano 95B-A7B GSQ-RCO IQ3_S on 2x RX 6900 XT 16 GB (gfx1030), stock main and an opt-in branch | 31 |
+| [2026-12-27-community-gb10-glimmer-gsq-rco-iq3-xxs](2026-12-27-community-gb10-glimmer-gsq-rco-iq3-xxs/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-27-community-gb10-glimmer-nvfp4-q4-k](2026-12-27-community-gb10-glimmer-nvfp4-q4-k/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-27-community-rx7700xt-qwen4-compact](2026-12-27-community-rx7700xt-qwen4-compact/) | Deployment performance: AMD Radeon RX 7700 XT 12 GB (gfx1101, Windows 10) — Qwen4-35B-A3B Compact and Qwen3.8-Flash-Next IQ3_XXS | 1 |
+| [2026-12-27-standard-quadro-rtx-5000-20261227T064857Z-f7e75c98](2026-12-27-standard-quadro-rtx-5000-20261227T064857Z-f7e75c98/) | Strata Community Contribution — Qwen4-35B-A3B on NVIDIA Turing (Quadro RTX 5000, sm_75) | 15 |
+| [2026-12-28-community-rtx-3060-rtx-3080-qwen4-35b-a3b-ud-iq4-xs](2026-12-28-community-rtx-3060-rtx-3080-qwen4-35b-a3b-ud-iq4-xs/) | Community benchmark on RTX 3060 12 GB + RTX 3080 10 GB (3080 on a PCIe x1 link) | 4 |
+| [2026-12-28-community-rtx-3090-nemochonk-iq3s](2026-12-28-community-rtx-3090-nemochonk-iq3s/) | [Benchmark] NemoChonk IQ3_S on an RTX 3090: Strata 0.2.44 against a build that combines existing work | 6 |
+| [2026-12-28-community-rx7800xt-long-soak](2026-12-28-community-rx7800xt-long-soak/) | Community benchmark: Radeon RX 7800 XT | 3 |
+| [2026-12-28-standard-rtx-5080-32gb-ram-nano-gsq-rco-iq3_xxs-5d7fb391](2026-12-28-standard-rtx-5080-32gb-ram-nano-gsq-rco-iq3_xxs-5d7fb391/) | Strata standard benchmark: NVIDIA GeForce RTX 5080 - 32GB RAM - Mistral 5 Nano GSQ-RCO-IQ3_XXS | 7 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-10](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-10/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-11](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-11/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-12](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-12/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-13](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-13/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-14](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-14/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-15](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-15/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-16](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-16/) | Community benchmark on NVIDIA GB10 | 2 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-17](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-17/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-18](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-18/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-19](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-19/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-2](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-2/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-20](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-20/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-21](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-21/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-22](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-22/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-23](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-23/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-24](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-24/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-25](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-25/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-26](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-26/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-27](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-27/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-28](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-28/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-29](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-29/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-3](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-3/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-30](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-30/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-31](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-31/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-4](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-4/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-5](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-5/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-6](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-6/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-7](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-7/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-8](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-8/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-9](2026-12-29-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s-9/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-29-community-rx-6800xt-qwen4-35b-a3b-balanced](2026-12-29-community-rx-6800xt-qwen4-35b-a3b-balanced/) | Community benchmark on AMD Radeon RX 6800 XT (gfx1030) | 2 |
+| [2026-12-29-glimmer-nvfp4-dflash2-incoai-q4km](2026-12-29-glimmer-nvfp4-dflash2-incoai-q4km/) | (no Markdown page) | 2 |
+| [2026-12-29-glimmer-nvfp4-dflash2-incoai-q4km-v2](2026-12-29-glimmer-nvfp4-dflash2-incoai-q4km-v2/) | (no Markdown page) | 3 |
+| [2026-12-29-glimmer-nvfp4-dflash2-q4k-baseline](2026-12-29-glimmer-nvfp4-dflash2-q4k-baseline/) | (no Markdown page) | 2 |
+| [2026-12-29-glimmer-nvfp4-dflash2-q4k-baseline-v2](2026-12-29-glimmer-nvfp4-dflash2-q4k-baseline-v2/) | (no Markdown page) | 3 |
+| [2026-12-30-community-gb10-glimmer-nvfp4-q8-0](2026-12-30-community-gb10-glimmer-nvfp4-q8-0/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-30-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s](2026-12-30-community-gb10-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s](2026-12-30-community-gb10-swift-qwen4-35b-a3b-gsq-rco-q4-k-s/) | Community benchmark on NVIDIA GB10 | 3 |
+| [2026-12-30-community-rx-9070-xt-win-qwen4-35b-a3b-ud-iq4-xs](2026-12-30-community-rx-9070-xt-win-qwen4-35b-a3b-ud-iq4-xs/) | Community benchmark on AMD Radeon RX 9070 XT | 2 |
 
 ## undated
 
@@ -245,8 +313,17 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [ab-batch2aux-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-batch2aux-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
 | [ab-expdec-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-expdec-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
 | [ab-msgb-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-msgb-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-prefill-auto](ab-prefill-auto/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-prefill-auto32k](ab-prefill-auto32k/) | Community benchmark on NVIDIA GB10 | 2 |
+| [ab-prefill-base](ab-prefill-base/) | Community benchmark on NVIDIA GB10 | 2 |
 | [ab-qsa-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-qsa-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
 | [ab-tail-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab](ab-tail-2026-11-22-community-gb10-qwen3-8-flash-next-unsloth-ud-iq3-xxs-ab/) | Community benchmark on NVIDIA GB10 | 2 |
+| [kvab-fp16](kvab-fp16/) | (no Markdown page) | 5 |
+| [kvab-fp8](kvab-fp8/) | (no Markdown page) | 5 |
+| [kvab-int8](kvab-int8/) | (no Markdown page) | 5 |
+| [kvab-int8grow](kvab-int8grow/) | (no Markdown page) | 2 |
+| [kvab-k8v4](kvab-k8v4/) | (no Markdown page) | 5 |
+| [kvab-q4_0](kvab-q4_0/) | (no Markdown page) | 5 |
 
 ## Loose files
 
