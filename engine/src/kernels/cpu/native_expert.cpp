@@ -788,9 +788,18 @@ void native_gu_rows_impl(const NativeFmt& f, const uint8_t* blob, const void* co
     // ~1.4 tokens and the weights stay in L1 across ggml's per-token calls; 1.01-1.13x in native_expert_parity).
 #ifdef STRATA_Q4_LITE
     static const bool kq = [] {
+#if defined(__aarch64__)
+        // DGX Spark fork (permanent lane): the K-quant 256-bit kernels are x86-only - portable_stubs
+        // aborts if reached.  Upstream 0.1.100 made this flag default-on for AVX2-class CPUs and the
+        // fork answers cpu_avx2_ok()=true (NEON baseline), so without this guard Q4_K experts hit the
+        // stub and SIGABRT on the first multi-token request.  On Arm64 they fall through to ggml-cpu.
+        (void) std::getenv("STRATA_KQ256");
+        return false;
+#else
         const char* v = std::getenv("STRATA_KQ256");
         if (v != nullptr && v[0] != '\0') return cpu_avx2_ok() && std::atoi(v) != 0;
         return cpu_avx2_ok() && !cpu_avx512_ok();
+#endif
     }();
 #else
     static const bool kq = [] { const char* v = std::getenv("STRATA_KQ256"); return cpu_avx2_ok() && v != nullptr && std::atoi(v) != 0; }();
@@ -1010,9 +1019,18 @@ void native_down_rows_impl(const NativeFmt& f, const uint8_t* blob, const void* 
     static const int mt_min = [] { const char* e = std::getenv("STRATA_IQ_MT_MIN"); return e ? std::atoi(e) : 2; }();
 #ifdef STRATA_Q4_LITE
     static const bool kq = [] {
+#if defined(__aarch64__)
+        // DGX Spark fork (permanent lane): the K-quant 256-bit kernels are x86-only - portable_stubs
+        // aborts if reached.  Upstream 0.1.100 made this flag default-on for AVX2-class CPUs and the
+        // fork answers cpu_avx2_ok()=true (NEON baseline), so without this guard Q4_K experts hit the
+        // stub and SIGABRT on the first multi-token request.  On Arm64 they fall through to ggml-cpu.
+        (void) std::getenv("STRATA_KQ256");
+        return false;
+#else
         const char* v = std::getenv("STRATA_KQ256");
         if (v != nullptr && v[0] != '\0') return std::atoi(v) != 0;
         return cpu_avx2_ok() && !cpu_avx512_ok();
+#endif
     }();
 #else
     static const bool kq = [] { const char* v = std::getenv("STRATA_KQ256"); return v != nullptr && std::atoi(v) != 0; }();
